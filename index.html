@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>후쿠오카 가족여행 보드</title>
+  <title>오사카 가족여행 2027</title>
   <style>
     :root {
       --bg: #f8f6f1;
@@ -165,6 +165,9 @@
       gap: 12px;
       margin-bottom: 14px;
     }
+    .compare-grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
     .summary-card {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -172,9 +175,17 @@
       padding: 16px;
       box-shadow: var(--shadow);
     }
+    .summary-card.value {
+      background: #f2fcf5;
+      border-color: #bfe6c9;
+    }
     .summary-card.ke {
       background: #f2f8fd;
       border-color: #c5dff2;
+    }
+    .summary-card.full {
+      background: #fffaf0;
+      border-color: #f3ddb0;
     }
     .summary-tag {
       display: inline-block;
@@ -186,6 +197,7 @@
     }
     .tag-low { background: var(--ok-soft); color: var(--ok); }
     .tag-ke { background: var(--accent-soft); color: var(--accent); }
+    .tag-full { background: var(--warm-soft); color: var(--warm); }
     .summary-price {
       font-size: 23px;
       font-weight: 800;
@@ -240,6 +252,7 @@
     }
     .pill.ke { background: var(--accent-soft); color: var(--accent); }
     .pill.low { background: var(--ok-soft); color: var(--ok); }
+    .pill.warm { background: var(--warm-soft); color: var(--warm); }
     .times {
       font-size: 14px;
       color: var(--muted);
@@ -260,6 +273,7 @@
       color: var(--muted);
       white-space: nowrap;
     }
+    .per-won .diff { color: var(--warm); font-weight: 600; }
 
     /* Callout */
     .note-box {
@@ -272,6 +286,26 @@
       margin-top: 12px;
     }
     .note-box strong { color: #542804; }
+    .change-box {
+      background: var(--ok-soft);
+      color: #14532d;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+    .change-box strong { color: #0b3d20; }
+    .change-box .when {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--ok);
+      border-radius: 999px;
+      padding: 2px 9px;
+      margin-bottom: 6px;
+    }
 
     /* Action Link */
     .cta-btn {
@@ -332,6 +366,16 @@
       color: var(--muted);
       font-size: 14px;
     }
+    .opt {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 1px 8px;
+      margin-right: 6px;
+    }
 
     /* Empty / placeholder */
     .info-list {
@@ -350,6 +394,9 @@
       line-height: 1.6;
     }
 
+    @media (max-width: 760px) {
+      .compare-grid.three { grid-template-columns: 1fr; }
+    }
     @media (max-width: 640px) {
       .meta-grid { grid-template-columns: 1fr; gap: 8px; }
       .compare-grid { grid-template-columns: 1fr; }
@@ -375,10 +422,10 @@
     <header class="hero">
       <div class="hero-top">
         <div>
-          <h1>후쿠오카 가족여행 보드</h1>
+          <h1>오사카 가족여행 2027</h1>
           <p class="subtitle">가족분들이 편하게 열어 보실 수 있는 여행 정보 정리 페이지예요.</p>
         </div>
-        <span class="badge">업데이트: 2026.12.25</span>
+        <span class="badge">업데이트: 2026.12.27</span>
       </div>
       <div class="meta-grid">
         <div class="meta-box">
@@ -387,11 +434,11 @@
         </div>
         <div class="meta-box">
           <div class="meta-label">인원 · 출발</div>
-          <div class="meta-val">성인 4명 · 인천(ICN) 직항</div>
+          <div class="meta-val">성인 4명 · 인천(ICN) ↔ 간사이공항(KIX)</div>
         </div>
         <div class="meta-box">
-          <div class="meta-label">현재 단계</div>
-          <div class="meta-val">항공권 비교 중</div>
+          <div class="meta-label">여행지</div>
+          <div class="meta-val">오사카 · 간사이 (KIX)</div>
         </div>
       </div>
     </header>
@@ -399,199 +446,243 @@
     <div class="tabs-wrap">
       <div class="tabs" role="tablist">
         <button class="tab-btn active" type="button" data-tab="flights" role="tab" aria-selected="true">항공권 비교</button>
-        <button class="tab-btn" type="button" data-tab="schedule" role="tab" aria-selected="false">3박 4일 일정</button>
+        <button class="tab-btn" type="button" data-tab="schedule" role="tab" aria-selected="false">3박 4일 일정 초안</button>
         <button class="tab-btn" type="button" data-tab="hotel" role="tab" aria-selected="false">숙소 후보</button>
-        <button class="tab-btn" type="button" data-tab="notice" role="tab" aria-selected="false">안내·메모</button>
+        <button class="tab-btn" type="button" data-tab="notice" role="tab" aria-selected="false">가족 공지</button>
       </div>
     </div>
 
     <!-- 1. 항공권 비교 -->
     <section class="panel active" id="panel-flights">
-      <div class="compare-grid">
-        <div class="summary-card">
-          <span class="summary-tag tag-low">가장 저렴한 조합</span>
-          <div class="summary-price">1,785,219원</div>
-          <div class="summary-sub">4인 총액 · 1인 약 446,305원</div>
-          <div class="summary-time">1/14(목) 에어서울 14:25 출발<br>1/17(일) 트리니티 09:20 귀국</div>
+      <div class="compare-grid three">
+        <div class="summary-card value">
+          <span class="summary-tag tag-low">추천 가성비</span>
+          <div class="summary-price">2,018,156원</div>
+          <div class="summary-sub">4인 총액 · 1인 약 504,539원</div>
+          <div class="summary-time">1/14(목) 에어부산 09:05 출발<br>1/17(일) 에어서울 10:00 귀국</div>
         </div>
         <div class="summary-card ke">
-          <span class="summary-tag tag-ke">대한항공 최저가 (수하물 포함)</span>
-          <div class="summary-price">2,128,400원</div>
-          <div class="summary-sub">4인 총액 · 1인 532,100원 (차이 +343,181원)</div>
-          <div class="summary-time">1/14(목) 대한항공 13:10 출발<br>1/17(일) 대한항공 08:35 귀국</div>
+          <span class="summary-tag tag-ke">혼합 추천</span>
+          <div class="summary-price">2,224,157원</div>
+          <div class="summary-sub">4인 총액 · 1인 약 556,039원</div>
+          <div class="summary-time">1/14(목) 대한항공 08:50 출발<br>1/17(일) 에어서울 10:00 귀국</div>
+        </div>
+        <div class="summary-card full">
+          <span class="summary-tag tag-full">풀서비스</span>
+          <div class="summary-price">2,491,600원</div>
+          <div class="summary-sub">4인 총액 · 1인 622,900원</div>
+          <div class="summary-time">1/14(목) 대한항공 08:50 출발<br>1/17(일) 대한항공 08:50 또는 10:30 귀국</div>
         </div>
       </div>
 
       <div class="card">
-        <h2>직항 최저가순 비교 (세금·수수료 포함)</h2>
-        <p class="card-desc">목요일 저녁(17:25 이후) 출발편과 일요일 새벽편은 제외하고 정리했어요. 기준 시각: 2026-12-25 19:50</p>
+        <h2>인천 ↔ 오사카 간사이(KIX) 아침 직항 최저가순 비교 (세금·수수료 포함)</h2>
+        <p class="card-desc">목요일 아침 출발 · 일요일 아침 귀국편 기준, 성인 4명 왕복 총액이에요. 새벽 00:15·02:15 귀국편은 제외했어요. 기준 시각: 2026-12-27 14:02</p>
 
         <div class="flight-table">
           <div class="flight-row highlight">
             <div>
-              <div class="airline">에어서울 + 트리니티항공 <span class="pill low">최저가</span></div>
-              <div class="times times-mobile">목 14:25→15:55 · 일 09:20→10:50</div>
+              <div class="airline">피치항공 + 에어서울 <span class="pill low">최저가</span></div>
+              <div class="times times-mobile">목 10:35→12:20 · 일 10:00→11:55 (다구간)</div>
               <div class="times times-desktop">함께 예약된 다구간 항공권</div>
             </div>
-            <div class="times times-desktop">목 14:25 → 15:55<br>일 09:20 → 10:50</div>
+            <div class="times times-desktop">목 10:35 → 12:20<br>일 10:00 → 11:55</div>
             <div class="price-col">
-              <div class="total-won">1,785,219원</div>
-              <div class="per-won">1인 약 446,305원</div>
+              <div class="total-won">2,016,556원</div>
+              <div class="per-won">1인 약 504,139원</div>
             </div>
           </div>
 
           <div class="flight-row">
             <div>
-              <div class="airline">에어서울 + 제주항공</div>
-              <div class="times times-mobile">목 14:25→15:55 · 일 08:55→10:30</div>
+              <div class="airline">에어부산 + 에어서울 <span class="pill low">추천 가성비</span></div>
+              <div class="times times-mobile">목 09:05→11:00 · 일 10:00→11:55 (다구간)</div>
               <div class="times times-desktop">함께 예약된 다구간 항공권</div>
             </div>
-            <div class="times times-desktop">목 14:25 → 15:55<br>일 08:55 → 10:30</div>
+            <div class="times times-desktop">목 09:05 → 11:00<br>일 10:00 → 11:55</div>
             <div class="price-col">
-              <div class="total-won">1,832,962원</div>
-              <div class="per-won">1인 약 458,241원</div>
+              <div class="total-won">2,018,156원</div>
+              <div class="per-won">1인 약 504,539원</div>
             </div>
           </div>
 
           <div class="flight-row">
             <div>
-              <div class="airline">제주항공</div>
-              <div class="times times-mobile">목 15:20→16:50 · 일 귀국편 선택</div>
-              <div class="times times-desktop">귀국편 시간 선택 필요</div>
+              <div class="airline">피치항공 + 제주항공</div>
+              <div class="times times-mobile">목 10:35→12:20 · 일 08:50→11:00 (다구간)</div>
+              <div class="times times-desktop">함께 예약된 다구간 항공권</div>
             </div>
-            <div class="times times-desktop">목 15:20 → 16:50<br>일 귀국편 선택</div>
+            <div class="times times-desktop">목 10:35 → 12:20<br>일 08:50 → 11:00</div>
             <div class="price-col">
-              <div class="total-won">1,871,899원~</div>
-              <div class="per-won">1인 약 467,975원~</div>
+              <div class="total-won">2,021,172원</div>
+              <div class="per-won">1인 약 505,293원</div>
             </div>
           </div>
 
           <div class="flight-row">
             <div>
-              <div class="airline">트리니티항공 <span class="pill">구 티웨이</span></div>
-              <div class="times times-mobile">목 14:45→16:20 · 일 귀국편 선택</div>
-              <div class="times times-desktop">귀국편 시간 선택 필요</div>
+              <div class="airline">에어부산 + 제주항공</div>
+              <div class="times times-mobile">목 09:05→11:00 · 일 08:50→11:00 (다구간)</div>
+              <div class="times times-desktop">함께 예약된 다구간 항공권</div>
             </div>
-            <div class="times times-desktop">목 14:45 → 16:20<br>일 귀국편 선택</div>
+            <div class="times times-desktop">목 09:05 → 11:00<br>일 08:50 → 11:00</div>
             <div class="price-col">
-              <div class="total-won">1,882,400원~</div>
-              <div class="per-won">1인 약 470,600원~</div>
+              <div class="total-won">2,022,772원</div>
+              <div class="per-won">1인 약 505,693원</div>
             </div>
           </div>
 
           <div class="flight-row">
             <div>
-              <div class="airline">진에어</div>
-              <div class="times times-mobile">목 15:40→17:05 · 일 귀국편 선택</div>
-              <div class="times times-desktop">귀국편 시간 선택 필요</div>
-            </div>
-            <div class="times times-desktop">목 15:40 → 17:05<br>일 귀국편 선택</div>
-            <div class="price-col">
-              <div class="total-won">1,979,200원~</div>
-              <div class="per-won">1인 약 494,800원~</div>
-            </div>
-          </div>
-
-          <div class="flight-row">
-            <div>
-              <div class="airline">에어서울 <span class="pill">왕복</span></div>
-              <div class="times times-mobile">목 14:25→15:55 · 일 10:30→12:05</div>
+              <div class="airline">에어부산 <span class="pill">왕복</span></div>
+              <div class="times times-mobile">목 09:05→11:00 · 일 12:00→14:10</div>
               <div class="times times-desktop">동일 항공사 왕복</div>
             </div>
-            <div class="times times-desktop">목 14:25 → 15:55<br>일 10:30 → 12:05</div>
+            <div class="times times-desktop">목 09:05 → 11:00<br>일 12:00 → 14:10</div>
             <div class="price-col">
-              <div class="total-won">1,994,901원</div>
-              <div class="per-won">1인 약 498,725원</div>
+              <div class="total-won">2,067,600원</div>
+              <div class="per-won">1인 약 516,900원</div>
+            </div>
+          </div>
+
+          <div class="flight-row">
+            <div>
+              <div class="airline">피치항공 + 피치항공 <span class="pill">다구간</span></div>
+              <div class="times times-mobile">목 10:35→12:20 · 일 07:40→09:45</div>
+              <div class="times times-desktop">함께 예약된 다구간 항공권</div>
+            </div>
+            <div class="times times-desktop">목 10:35 → 12:20<br>일 07:40 → 09:45</div>
+            <div class="price-col">
+              <div class="total-won">2,105,520원</div>
+              <div class="per-won">1인 약 526,380원</div>
+            </div>
+          </div>
+
+          <div class="flight-row">
+            <div>
+              <div class="airline">피치항공 + 제주항공 <span class="pill">다구간</span></div>
+              <div class="times times-mobile">목 10:35→12:20 · 일 09:50·10:50</div>
+              <div class="times times-desktop">귀국편 시간 선택 (09:50 또는 10:50)</div>
+            </div>
+            <div class="times times-desktop">목 10:35 → 12:20<br>일 09:50 · 10:50</div>
+            <div class="price-col">
+              <div class="total-won">2,159,556원</div>
+              <div class="per-won">1인 약 539,889원</div>
+            </div>
+          </div>
+
+          <div class="flight-row">
+            <div>
+              <div class="airline">대한항공 + 에어서울 <span class="pill ke">혼합 추천</span></div>
+              <div class="times times-mobile">목 08:50→10:45 · 일 10:00→11:55 (다구간)</div>
+              <div class="times times-desktop">함께 예약된 다구간 항공권</div>
+            </div>
+            <div class="times times-desktop">목 08:50 → 10:45<br>일 10:00 → 11:55</div>
+            <div class="price-col">
+              <div class="total-won">2,224,157원</div>
+              <div class="per-won">1인 약 556,039원 · <span class="diff">4인 +207,601원</span></div>
+            </div>
+          </div>
+
+          <div class="flight-row">
+            <div>
+              <div class="airline">대한항공 + 제주항공 <span class="pill">다구간</span></div>
+              <div class="times times-mobile">목 08:50→10:45 · 일 08:50→11:00</div>
+              <div class="times times-desktop">함께 예약된 다구간 항공권</div>
+            </div>
+            <div class="times times-desktop">목 08:50 → 10:45<br>일 08:50 → 11:00</div>
+            <div class="price-col">
+              <div class="total-won">2,228,770원</div>
+              <div class="per-won">1인 약 557,193원</div>
             </div>
           </div>
 
           <div class="flight-row highlight">
             <div>
-              <div class="airline">대한항공 <span class="pill ke">왕복 최저</span></div>
-              <div class="times times-mobile">목 13:10→14:40 · 일 08:35→10:10</div>
-              <div class="times times-desktop">수하물 포함 · KE 779 등</div>
+              <div class="airline">대한항공 <span class="pill ke">왕복 · 풀서비스</span></div>
+              <div class="times times-mobile">목 08:50→10:45 · 일 08:50→10:55 또는 10:30→12:35</div>
+              <div class="times times-desktop">동일 항공사 왕복 · 귀국 시간 선택</div>
             </div>
-            <div class="times times-desktop">목 13:10 → 14:40<br>일 08:35 → 10:10</div>
+            <div class="times times-desktop">목 08:50 → 10:45<br>일 08:50 → 10:55<br>또는 10:30 → 12:35</div>
             <div class="price-col">
-              <div class="total-won">2,128,400원</div>
-              <div class="per-won">1인 532,100원</div>
+              <div class="total-won">2,491,600원</div>
+              <div class="per-won">1인 622,900원 · <span class="diff">4인 +475,044원</span></div>
             </div>
           </div>
 
           <div class="flight-row">
             <div>
-              <div class="airline">대한항공 <span class="pill ke">오전 여유</span></div>
-              <div class="times times-mobile">목 13:10→14:40 · 일 10:30→12:00</div>
-              <div class="times times-desktop">수하물 포함 · 여유 있는 귀국</div>
+              <div class="airline">대한항공 + JAL <span class="pill ke">다구간</span></div>
+              <div class="times times-mobile">목 08:50→10:45 · 일 09:00→11:05</div>
+              <div class="times times-desktop">함께 예약된 다구간 항공권</div>
             </div>
-            <div class="times times-desktop">목 13:10 → 14:40<br>일 10:30 → 12:00</div>
+            <div class="times times-desktop">목 08:50 → 10:45<br>일 09:00 → 11:05</div>
             <div class="price-col">
-              <div class="total-won">2,273,600원</div>
-              <div class="per-won">1인 568,400원</div>
-            </div>
-          </div>
-
-          <div class="flight-row">
-            <div>
-              <div class="airline">대한항공 <span class="pill ke">오후 귀국</span></div>
-              <div class="times times-mobile">목 13:10→14:40 · 일 13:45→15:10</div>
-              <div class="times times-desktop">수하물 포함 · 점심 이후 귀국</div>
-            </div>
-            <div class="times times-desktop">목 13:10 → 14:40<br>일 13:45 → 15:10</div>
-            <div class="price-col">
-              <div class="total-won">2,285,600원</div>
-              <div class="per-won">1인 571,400원</div>
+              <div class="total-won">2,631,600원</div>
+              <div class="per-won">1인 657,900원</div>
             </div>
           </div>
         </div>
 
         <div class="note-box">
           <strong>알아두실 점</strong><br>
-          • <strong>트리니티항공(Trinity Airways)</strong>은 2026년 9월 10일부터 바뀐 티웨이항공의 새 이름이에요.<br>
-          • 저가항공(LCC) 기본 운임은 <strong>위탁수하물·좌석 지정 비용이 별도</strong>로 붙을 수 있어, 대한항공(기본 수하물 포함)과의 실제 체감 차이는 1인 8.5만 원보다 줄어들 수 있어요.<br>
-          • 항공권 가격은 조회 시점에 따라 달라질 수 있어요.
+          • 2026년 12월 27일 14:02 기준 조회, 요금은 실시간 변동 가능<br>
+          • LCC는 위탁수하물 별도 요금 주의<br>
+          • 대한항공 왕복은 기본 수하물 포함 여부 확인<br>
+          • 대한항공 왕복(1인 622,900원)은 최저가 대비 1인 +118,761원이에요.
         </div>
 
-        <a class="cta-btn" href="https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTE0agcIARIDSUNOcgcIARIDRlVLGh4SCjIwMjctMDEtMTdqBwgBEgNGVUtyBwgBEgNJQ05AAUABQAFAAUgBcAGCAQsI____________AZgBAQ&tfu=EgoIABAAGAAgAigB&hl=ko&curr=KRW" target="_blank" rel="noopener">Google 항공편에서 실시간 가격 보기</a>
+        <a class="cta-btn" href="https://www.google.com/travel/flights?q=Flights+to+KIX+from+ICN+on+2027-01-14+through+2027-01-17+for+4+adults+nonstop&hl=ko&curr=KRW" target="_blank" rel="noopener">Google 항공편에서 직접 보기</a>
       </div>
     </section>
 
     <!-- 2. 일정 -->
     <section class="panel" id="panel-schedule">
       <div class="card">
-        <h2>3박 4일 일정 (초안)</h2>
-        <p class="card-desc">항공권 시간이 정해지면 도착·귀국 시간에 맞춰 채워 올릴 예정이에요.</p>
+        <h2>3박 4일 일정 초안</h2>
+        <p class="card-desc">아직 확정 전 초안이에요. 항공권·숙소가 정해지면 도착·귀국 시간과 위치에 맞춰 다듬어 올릴게요.</p>
         <div class="day-list">
           <div class="day-card">
             <div class="day-head">
               <span class="day-title">1일차</span>
               <span class="day-date">1월 14일(목)</span>
             </div>
-            <div class="day-item">인천국제공항 출발 → 후쿠오카 공항 도착</div>
-            <div class="day-item day-empty">숙소 체크인 및 저녁 식사 (확정 후 추가)</div>
+            <div class="day-item">인천국제공항 출발 → 오사카 간사이공항(KIX) 오전 도착</div>
+            <div class="day-item">간사이공항 → 난바 이동 · 숙소에 짐 맡기기 / 체크인</div>
+            <div class="day-item">난바·도톤보리 산책 · 저녁 식사</div>
           </div>
           <div class="day-card">
             <div class="day-head">
               <span class="day-title">2일차</span>
               <span class="day-date">1월 15일(금)</span>
             </div>
-            <div class="day-item day-empty">가고 싶은 곳·맛집 가족 의견 받아서 채울 예정</div>
+            <div class="day-item"><span class="opt">오사카 시내</span>오사카성 · 우메다 · 신세카이 코스</div>
+            <div class="day-item"><span class="opt">또는</span>교토(후시미이나리·기요미즈데라) 또는 나라(사슴공원·도다이지) 당일치기</div>
+            <div class="day-item day-empty">가족 의견에 따라 선택 (확정 전)</div>
           </div>
           <div class="day-card">
             <div class="day-head">
               <span class="day-title">3일차</span>
               <span class="day-date">1월 16일(토)</span>
             </div>
-            <div class="day-item day-empty">자유 일정 · 쇼핑/온천/근교 후보 정리 예정</div>
+            <div class="day-item"><span class="opt">선택 A</span>유니버설 스튜디오 재팬(USJ) 종일</div>
+            <div class="day-item"><span class="opt">선택 B</span>교토 또는 고베 당일치기</div>
+            <div class="day-item day-empty">저녁은 자유 일정 · 쇼핑/맛집 후보 추후 정리</div>
           </div>
           <div class="day-card">
             <div class="day-head">
               <span class="day-title">4일차</span>
               <span class="day-date">1월 17일(일)</span>
             </div>
-            <div class="day-item">후쿠오카 공항 출발 → 인천국제공항 도착</div>
-            <div class="day-item day-empty">귀국편 시간에 맞춰 아침 동선 정리 예정</div>
+            <div class="day-item">이른 아침 체크아웃 → 간사이공항(KIX) 이동</div>
+            <div class="day-item">오전 귀국편 탑승 → 인천국제공항 도착</div>
+            <div class="day-item day-empty">귀국편 시간에 맞춰 공항 이동 시간 확정 예정</div>
           </div>
+        </div>
+        <div class="note-box">
+          <strong>초안이라 참고만 해 주세요</strong><br>
+          • 2·3일차 코스는 가족 의견에 따라 바뀔 수 있어요.<br>
+          • 간사이공항에서 난바까지는 난카이 전철로 약 40~50분, 신오사카(우메다)로는 JR 하루카로 이동할 수 있어요.
         </div>
       </div>
     </section>
@@ -599,20 +690,44 @@
     <!-- 3. 숙소 -->
     <section class="panel" id="panel-hotel">
       <div class="card">
-        <h2>숙소 후보</h2>
-        <p class="card-desc">아직 숙소는 정해지지 않았어요. 하카타역/텐진 중 편한 지역과 예산을 정하면 후보를 비교표로 올려 둘게요.</p>
+        <h2>숙소 후보 · 아직 선택 전이에요</h2>
+        <p class="card-desc">숙소는 아직 정해지지 않았어요. 아래 3개 구역을 비교해 두었으니, 마음에 드는 지역이 정해지면 그 주변 후보를 찾아 정리해 올게요.</p>
         <ul class="info-list">
-          <li><strong>하카타역 주변</strong>: 공항 이동·기차·근교 투어(유후인/다자이후 등)에 편리해요.</li>
-          <li><strong>텐진 주변</strong>: 쇼핑·맛집·산책 동선이 좋아 저녁 시간 보내기 편해요.</li>
-          <li><strong>객실 형태</strong>: 성인 4명이라 트윈 2실 또는 4인 패밀리룸 기준으로 찾을 예정이에요.</li>
+          <li><strong>난바 · 신사이바시</strong>: 도톤보리·쇼핑가가 도보권이어서 저녁에 먹고 노는 동선이 가장 편해요. 간사이공항에서 난카이 전철로 환승 없이 갈 수 있고, 교토·나라로 가는 전철 환승도 무난해요.</li>
+          <li><strong>우메다</strong>: 오사카역·공항 리무진 버스가 있어 공항·근교(교토·고베) 이동이 편해요. 대형 백화점·지하 상가가 많고 난바보다 번화가가 정돈된 느낌이에요.</li>
+          <li><strong>덴노지</strong>: 공항 접근이 좋고(하루카·난카이) 공원·동물원·시장이 가까워요. 상대적으로 숙박비 부담이 적은 편이지만, 번화가까지는 전철로 이동해야 해요.</li>
+          <li><strong>객실 형태</strong>: 성인 4명이라 트윈 2실(연결 또는 같은 층)이나 4인 패밀리룸·패밀리 트윈 기준으로 찾는 게 좋아요. 일본 호텔은 1실 정원이 2명인 경우가 많아 인원 조건을 꼭 확인해야 해요.</li>
+          <li><strong>예약 전 확인할 점</strong>: 4인 1실 가능 여부, 조식 포함 여부, 체크인·체크아웃 시간, 짐 보관 가능 여부, 공항 이동 수단.</li>
         </ul>
+        <div class="note-box">
+          <strong>안내</strong><br>
+          아직 가격을 조회하지 않았어요. 지역과 예산(1박 기준)을 정해 주시면 실제 요금과 함께 비교표로 올려 둘게요.
+        </div>
       </div>
     </section>
 
-    <!-- 4. 안내·메모 -->
+    <!-- 4. 가족 공지 -->
     <section class="panel" id="panel-notice">
+      <div class="change-box">
+        <div class="when">2026.12.27 업데이트</div><br>
+        <strong>여행지가 후쿠오카에서 오사카(간사이공항 KIX)로 변경됐어요.</strong><br>
+        일정은 그대로 1월 14일(목) ~ 17일(일) 3박 4일, 성인 4명 인천 출발이에요. 항공권 비교도 오사카 간사이공항 기준으로 다시 정리했어요.
+      </div>
+
       <div class="card">
-        <h2>가족 톡방 안내</h2>
+        <h2>가족 톡방 안내 · 체크리스트</h2>
+        <ul class="info-list">
+          <li><strong>여권 유효기간</strong>: 출국일 기준 6개월 이상 남았는지 미리 확인해 주세요.</li>
+          <li><strong>위탁수하물</strong>: 저가항공(LCC) 운임은 위탁수하물·좌석 지정이 별도 요금인 경우가 많아요. 예약 전에 포함 여부를 꼭 확인해 주세요.</li>
+          <li><strong>대한항공 왕복</strong>: 기본 수하물 포함 여부를 예약 전에 확인해 주세요.</li>
+          <li><strong>항공권</strong>: 아직 결정 전이에요. 가족 의견을 모아 정하면 이 페이지에 확정 내용을 올릴게요.</li>
+          <li><strong>숙소</strong>: 아직 미정이에요. 난바·신사이바시 / 우메다 / 덴노지 중 어디가 좋을지 의견 주세요.</li>
+          <li><strong>간사이공항 ↔ 시내 이동</strong>: 난바 방면은 난카이 전철, 우메다·신오사카 방면은 JR 하루카나 공항 리무진 버스를 이용할 수 있어요.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>이 페이지에 대해</h2>
         <ul class="info-list">
           <li>이 페이지는 항공권·숙소·일정이 바뀔 때마다 계속 최신 정보로 업데이트돼요.</li>
           <li>링크를 다시 열면 언제든 최신 내용을 확인하실 수 있어요.</li>
@@ -622,7 +737,7 @@
     </section>
 
     <footer class="footer">
-      후쿠오카 가족여행 보드 · 2026-12-25 19:50 기준<br>
+      오사카 가족여행 보드 · 2026-12-27 14:02 기준<br>
       항공권 요금은 실시간 변동될 수 있습니다.
     </footer>
   </div>
@@ -631,7 +746,7 @@
     (function () {
       var btns = document.querySelectorAll('.tab-btn');
       var panels = document.querySelectorAll('.panel');
-      var KEY = 'fk_active_tab';
+      var KEY = 'osaka_active_tab';
 
       function activate(name) {
         for (var i = 0; i < btns.length; i++) {
