@@ -275,6 +275,105 @@
     }
     .per-won .diff { color: var(--warm); font-weight: 600; }
 
+    /* ICN vs GMP comparison */
+    .ab-grid {
+      display: grid;
+      gap: 10px;
+    }
+    .ab-row {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+    }
+    .ab-row.low { background: #f2fcf5; border-color: #bfe6c9; }
+    .ab-row.ke { background: #f2f8fd; border-color: #c5dff2; }
+    .ab-row.full { background: #fffaf0; border-color: #f3ddb0; }
+    .ab-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .ab-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .ab-badge.low { background: var(--ok-soft); color: var(--ok); }
+    .ab-badge.ke { background: var(--accent-soft); color: var(--accent); }
+    .ab-badge.full { background: var(--warm-soft); color: var(--warm); }
+    .ab-title {
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .ab-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .ab-col {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      min-width: 0;
+    }
+    .ab-airport {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .ab-price {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.3;
+      margin-top: 1px;
+    }
+    .ab-detail {
+      margin-top: 2px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .ab-per {
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .ab-verdict {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .ab-delta {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--warm-soft);
+      color: var(--warm);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .ab-delta.same { background: var(--ok-soft); color: var(--ok); }
+    .ab-verdict .sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
     /* Callout */
     .note-box {
       background: var(--warm-soft);
@@ -409,6 +508,12 @@
       .times-mobile { display: block; }
       h1 { font-size: 22px; }
       .summary-price { font-size: 21px; }
+      .ab-row { padding: 10px 12px; }
+      .ab-col { padding: 8px 10px; }
+      .ab-price { font-size: 18px; }
+    }
+    @media (max-width: 359px) {
+      .ab-cols { grid-template-columns: 1fr; gap: 6px; }
     }
     @media (min-width: 641px) {
       .times-mobile { display: none; }
@@ -434,7 +539,7 @@
         </div>
         <div class="meta-box">
           <div class="meta-label">인원 · 출발</div>
-          <div class="meta-val">성인 4명 · 인천(ICN) ↔ 간사이공항(KIX)</div>
+          <div class="meta-val">성인 4명 · 인천(ICN) / 김포(GMP) ↔ 간사이공항(KIX)</div>
         </div>
         <div class="meta-box">
           <div class="meta-label">여행지</div>
@@ -454,6 +559,78 @@
 
     <!-- 1. 항공권 비교 -->
     <section class="panel active" id="panel-flights">
+      <div class="card">
+        <h2>인천(ICN) vs 김포(GMP) 핵심 비교</h2>
+        <p class="card-desc">성인 4명 왕복 직항 · 세금·수수료 포함 총액이에요. ‘+’ 앞이 가는 편(목), 뒤가 오는 편(일)이에요. (인천 2026-12-27 14:02 · 김포 14:51 조회)</p>
+        <div class="ab-grid">
+          <div class="ab-row low">
+            <div class="ab-head">
+              <span class="ab-badge low">최저가</span>
+              <span class="ab-title">최저가 조합</span>
+            </div>
+            <div class="ab-cols">
+              <div class="ab-col">
+                <div class="ab-airport">인천(ICN)</div>
+                <div class="ab-price">2,016,556원</div>
+                <div class="ab-detail">피치 10:35 + 에어서울 10:00</div>
+              </div>
+              <div class="ab-col">
+                <div class="ab-airport">김포(GMP)</div>
+                <div class="ab-price">2,060,556원</div>
+                <div class="ab-detail">피치 11:20 + 피치 10:20</div>
+              </div>
+            </div>
+            <div class="ab-verdict">김포 4인 <span class="ab-delta">+44,000원</span> <span class="sub">(1인 +11,000원)</span></div>
+          </div>
+
+          <div class="ab-row ke">
+            <div class="ab-head">
+              <span class="ab-badge ke">혼합 추천</span>
+              <span class="ab-title">가는 편 대한항공 조합</span>
+            </div>
+            <div class="ab-cols">
+              <div class="ab-col">
+                <div class="ab-airport">인천(ICN)</div>
+                <div class="ab-price">2,224,157원</div>
+                <div class="ab-detail">대한항공 08:50 + 에어서울 10:00</div>
+              </div>
+              <div class="ab-col">
+                <div class="ab-airport">김포(GMP)</div>
+                <div class="ab-price">2,224,157원</div>
+                <div class="ab-detail">대한항공 07:55 + 피치 10:20</div>
+              </div>
+            </div>
+            <div class="ab-verdict"><span class="ab-delta same">가격 동일</span> <span class="sub">4인 2,224,157원 · 1인 약 556,039원</span></div>
+          </div>
+
+          <div class="ab-row full">
+            <div class="ab-head">
+              <span class="ab-badge full">풀서비스</span>
+              <span class="ab-title">대한항공 왕복</span>
+            </div>
+            <div class="ab-cols">
+              <div class="ab-col">
+                <div class="ab-airport">인천(ICN)</div>
+                <div class="ab-price">2,491,600원</div>
+                <div class="ab-detail">대한항공 08:50 / 08:50·10:30</div>
+                <div class="ab-per">1인 622,900원</div>
+              </div>
+              <div class="ab-col">
+                <div class="ab-airport">김포(GMP)</div>
+                <div class="ab-price">2,731,600원</div>
+                <div class="ab-detail">대한항공 07:55 / 11:05</div>
+                <div class="ab-per">1인 682,900원</div>
+              </div>
+            </div>
+            <div class="ab-verdict">김포 4인 <span class="ab-delta">+240,000원</span> <span class="sub">(1인 +60,000원)</span></div>
+          </div>
+        </div>
+        <div class="note-box">
+          <strong>한 줄 요약</strong><br>
+          공항 이동 거리·교통비까지 고려하면 최저가·혼합 조합은 김포(GMP)가 유리할 수 있어요.
+        </div>
+      </div>
+
       <div class="compare-grid three">
         <div class="summary-card value">
           <span class="summary-tag tag-low">추천 가성비</span>
@@ -634,6 +811,151 @@
 
         <a class="cta-btn" href="https://www.google.com/travel/flights?q=Flights+to+KIX+from+ICN+on+2027-01-14+through+2027-01-17+for+4+adults+nonstop&hl=ko&curr=KRW" target="_blank" rel="noopener">Google 항공편에서 직접 보기</a>
       </div>
+
+      <div class="card" id="gmp-flights">
+        <h2>김포(GMP) 출발 아침 직항 주요 조합 (세금·수수료 포함)</h2>
+        <p class="card-desc">목요일 아침 출발 · 일요일 아침 귀국편 기준, 성인 4명 왕복 총액이에요. 기준 시각: 2026-12-27 14:51</p>
+
+        <div class="flight-table">
+          <div class="flight-row highlight">
+            <div>
+              <div class="airline">피치항공 + 피치항공 <span class="pill low">김포 최저가</span></div>
+              <div class="times times-mobile">목 11:20→13:05 · 일 10:20→12:20 (다구간)</div>
+              <div class="times times-desktop">함께 예약된 다구간 항공권</div>
+            </div>
+            <div class="times times-desktop">목 11:20 → 13:05<br>일 10:20 → 12:20</div>
+            <div class="price-col">
+              <div class="total-won">2,060,556원</div>
+              <div class="per-won">1인 515,139원 · <span class="diff">인천 최저가 대비 4인 +44,000원</span></div>
+            </div>
+          </div>
+
+          <div class="flight-row">
+            <div>
+              <div class="airline">피치항공 + 제주항공 <span class="pill">다구간</span></div>
+              <div class="times times-mobile">목 11:20→13:05 · 일 10:45→12:40 (다구간)</div>
+              <div class="times times-desktop">함께 예약된 다구간 항공권</div>
+            </div>
+            <div class="times times-desktop">목 11:20 → 13:05<br>일 10:45 → 12:40</div>
+            <div class="price-col">
+              <div class="total-won">2,134,364원</div>
+              <div class="per-won">1인 533,591원</div>
+            </div>
+          </div>
+
+          <div class="flight-row">
+            <div>
+              <div class="airline">제주항공 + 피치항공 <span class="pill">다구간</span></div>
+              <div class="times times-mobile">목 08:00→09:45 · 일 10:20→12:20 (다구간)</div>
+              <div class="times times-desktop">함께 예약된 다구간 항공권</div>
+            </div>
+            <div class="times times-desktop">목 08:00 → 09:45<br>일 10:20 → 12:20</div>
+            <div class="price-col">
+              <div class="total-won">2,134,956원</div>
+              <div class="per-won">1인 533,739원</div>
+            </div>
+          </div>
+
+          <div class="flight-row">
+            <div>
+              <div class="airline">제주항공 + 제주항공 <span class="pill">다구간</span></div>
+              <div class="times times-mobile">목 08:00→09:45 · 일 10:45→12:40 (다구간)</div>
+              <div class="times times-desktop">함께 예약된 다구간 항공권</div>
+            </div>
+            <div class="times times-desktop">목 08:00 → 09:45<br>일 10:45 → 12:40</div>
+            <div class="price-col">
+              <div class="total-won">2,208,764원</div>
+              <div class="per-won">1인 552,191원</div>
+            </div>
+          </div>
+
+          <div class="flight-row">
+            <div>
+              <div class="airline">대한항공 + 피치항공 <span class="pill ke">인천 혼합과 동일가</span></div>
+              <div class="times times-mobile">목 07:55→09:45 · 일 10:20→12:20 (다구간)</div>
+              <div class="times times-desktop">함께 예약된 다구간 항공권</div>
+            </div>
+            <div class="times times-desktop">목 07:55 → 09:45<br>일 10:20 → 12:20</div>
+            <div class="price-col">
+              <div class="total-won">2,224,157원</div>
+              <div class="per-won">1인 약 556,039원</div>
+            </div>
+          </div>
+
+          <div class="flight-row">
+            <div>
+              <div class="airline">대한항공 + 제주항공 <span class="pill">다구간</span></div>
+              <div class="times times-mobile">목 07:55→09:45 · 일 10:45→12:40 (다구간)</div>
+              <div class="times times-desktop">함께 예약된 다구간 항공권</div>
+            </div>
+            <div class="times times-desktop">목 07:55 → 09:45<br>일 10:45 → 12:40</div>
+            <div class="price-col">
+              <div class="total-won">2,297,963원</div>
+              <div class="per-won">1인 약 574,491원</div>
+            </div>
+          </div>
+
+          <div class="flight-row">
+            <div>
+              <div class="airline">피치항공 + 피치항공 <span class="pill">다구간</span></div>
+              <div class="times times-mobile">목 11:20→13:05 · 일 08:30→10:30 (다구간)</div>
+              <div class="times times-desktop">함께 예약된 다구간 항공권</div>
+            </div>
+            <div class="times times-desktop">목 11:20 → 13:05<br>일 08:30 → 10:30</div>
+            <div class="price-col">
+              <div class="total-won">2,320,852원</div>
+              <div class="per-won">1인 약 580,213원</div>
+            </div>
+          </div>
+
+          <div class="flight-row">
+            <div>
+              <div class="airline">제주항공 + 피치항공 <span class="pill">다구간</span></div>
+              <div class="times times-mobile">목 08:00→09:45 · 일 08:30→10:30 (다구간)</div>
+              <div class="times times-desktop">함께 예약된 다구간 항공권</div>
+            </div>
+            <div class="times times-desktop">목 08:00 → 09:45<br>일 08:30 → 10:30</div>
+            <div class="price-col">
+              <div class="total-won">2,395,252원</div>
+              <div class="per-won">1인 약 598,813원</div>
+            </div>
+          </div>
+
+          <div class="flight-row">
+            <div>
+              <div class="airline">대한항공 + 피치항공 <span class="pill">다구간</span></div>
+              <div class="times times-mobile">목 07:55→09:45 · 일 08:30→10:30 (다구간)</div>
+              <div class="times times-desktop">함께 예약된 다구간 항공권</div>
+            </div>
+            <div class="times times-desktop">목 07:55 → 09:45<br>일 08:30 → 10:30</div>
+            <div class="price-col">
+              <div class="total-won">2,484,453원</div>
+              <div class="per-won">1인 약 621,113원</div>
+            </div>
+          </div>
+
+          <div class="flight-row">
+            <div>
+              <div class="airline">대한항공 <span class="pill ke">왕복 · 풀서비스</span></div>
+              <div class="times times-mobile">목 07:55→09:45 · 일 11:05→13:05</div>
+              <div class="times times-desktop">동일 항공사 왕복</div>
+            </div>
+            <div class="times times-desktop">목 07:55 → 09:45<br>일 11:05 → 13:05</div>
+            <div class="price-col">
+              <div class="total-won">2,731,600원</div>
+              <div class="per-won">1인 682,900원</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note-box">
+          <strong>알아두실 점</strong><br>
+          • LCC(피치·제주)는 위탁수하물 별도 요금일 수 있고, 다구간 조합은 각 편을 따로 예매해야 해요.<br>
+          • 요금은 2026-12-27 14:51 조회 기준(인천은 14:02 기준), 실시간 변동 가능.
+        </div>
+
+        <a class="cta-btn" href="https://www.google.com/travel/flights?q=Flights+to+KIX+from+GMP+on+2027-01-14+through+2027-01-17+for+4+adults+nonstop&hl=ko&curr=KRW" target="_blank" rel="noopener">김포(GMP) 출발 Google 항공편에서 보기</a>
+      </div>
     </section>
 
     <!-- 2. 일정 -->
@@ -737,7 +1059,7 @@
     </section>
 
     <footer class="footer">
-      오사카 가족여행 보드 · 2026-12-27 14:02 기준<br>
+      오사카 가족여행 보드 · 2026-12-27 기준 (인천 14:02 · 김포 14:51)<br>
       항공권 요금은 실시간 변동될 수 있습니다.
     </footer>
   </div>
