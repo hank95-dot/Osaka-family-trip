@@ -618,6 +618,11 @@
       transition: transform 0.08s ease;
     }
     .hotel-shortcut:active { transform: scale(0.99); }
+    .ryokan-shortcut {
+      background: linear-gradient(135deg, #fef3c7 0%, #fffaf0 100%);
+      border-color: #f3ddb0;
+    }
+    .ryokan-shortcut .hotel-shortcut-go { background: var(--warm); }
     .hotel-shortcut-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .hotel-shortcut-text strong { font-size: 16px; letter-spacing: -0.01em; }
     .hotel-shortcut-text span { font-size: 13px; color: var(--muted); }
@@ -752,6 +757,14 @@
         <span>신사이바시 후보 5곳 위치·치안·빈대 한눈에 보기</span>
       </span>
       <span class="hotel-shortcut-go">지도·비교 열기 →</span>
+    </a>
+
+    <a class="hotel-shortcut ryokan-shortcut" href="ryokan.html">
+      <span class="hotel-shortcut-text">
+        <strong>♨️ 1/15 료칸·온천 비교</strong>
+        <span>마지막 밤 간사이공항 근처 4곳 — 공실·요금·공항 이동 한눈에 보기</span>
+      </span>
+      <span class="hotel-shortcut-go">4곳 비교 보기 →</span>
     </a>
 
     <div class="tabs-wrap">
@@ -1304,6 +1317,19 @@
           </div>
         </div>
         <a class="cta-btn" href="hotels.html">숙소 5곳 지도·비교 열기 →</a>
+      </div>
+
+      <div class="card" id="ryokan-card">
+        <span class="summary-tag tag-ke">1/15 마지막 밤</span>
+        <h2>♨️ 간사이공항 근처 료칸·온천 4곳 (1/15~16 · 성인 4명)</h2>
+        <p class="card-desc">마지막 밤(1/15 금~16 토)에 묵을 간사이공항 근처 료칸·온천 4곳의 실제 공실·요금·공항 이동을 정리했어요. 부모님이 보시고 바로 고르실 수 있어요.</p>
+        <ul class="info-list">
+          <li><strong>후도구치칸</strong>: 정통 계곡 료칸·가이세키 · 4인 71,000엔(조·석식) · 공항 차 30분</li>
+          <li><strong>가든 팰리스</strong>: 공항 15분·전세탕·다다미 和洋室 · 4인 31,400엔(식사 없음)~56,520엔(2식)</li>
+          <li><strong>미나미테이</strong>: 가성비 료칸 · 4인 48,400엔(조·석식) · 공항 차 25분</li>
+          <li><strong>헨나 리조트&amp;스파</strong>: 오션뷰 천연온천·토요일 동선 최강 · 2인 2실 20,000엔~ (4인 1실 불가)</li>
+        </ul>
+        <a class="cta-btn" href="ryokan.html">료칸·온천 4곳 비교 열기 →</a>
       </div>
 
       <div class="card">
