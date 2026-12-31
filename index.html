@@ -476,6 +476,69 @@
       margin-right: 6px;
     }
 
+    /* Hotel map shortcut banner */
+    .hotel-shortcut {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #e8f3fb 0%, #f4f9fd 100%);
+      border: 1px solid #c5dff2;
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: var(--shadow);
+      transition: transform 0.08s ease;
+    }
+    .hotel-shortcut:active { transform: scale(0.99); }
+    .hotel-shortcut-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .hotel-shortcut-text strong { font-size: 16px; letter-spacing: -0.01em; }
+    .hotel-shortcut-text span { font-size: 13px; color: var(--muted); }
+    .hotel-shortcut-go {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Hotel 5-way ranking inside hotel tab */
+    .hotel-rank { display: grid; gap: 8px; margin-bottom: 4px; }
+    .hotel-rank-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      font-size: 14px;
+    }
+    .hotel-rank-row.good { background: #f2fcf5; border: 1px solid #bfe6c9; }
+    .hotel-rank-row.mid { background: #fffaf0; border: 1px solid #f3ddb0; }
+    .hotel-rank-row.warn { background: #fdf0ef; border: 1px solid #f5c9c4; }
+    .hotel-rank-pill {
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .hotel-rank-row.good .hotel-rank-pill { background: var(--ok-soft); color: var(--ok); }
+    .hotel-rank-row.mid .hotel-rank-pill { background: var(--warm-soft); color: var(--warm); }
+    .hotel-rank-row.warn .hotel-rank-pill { background: #fde2e0; color: #b42318; }
+    .hotel-rank-body { min-width: 0; }
+    .hotel-rank-name { font-weight: 700; }
+    .hotel-rank-note { color: var(--muted); font-size: 13px; }
+
     /* Empty / placeholder */
     .info-list {
       margin: 0;
@@ -530,7 +593,7 @@
           <h1>오사카 가족여행 2027</h1>
           <p class="subtitle">가족분들이 편하게 열어 보실 수 있는 여행 정보 정리 페이지예요.</p>
         </div>
-        <span class="badge">업데이트: 2026.12.27</span>
+        <span class="badge">업데이트: 2026.12.31</span>
       </div>
       <div class="meta-grid">
         <div class="meta-box">
@@ -547,6 +610,14 @@
         </div>
       </div>
     </header>
+
+    <a class="hotel-shortcut" href="hotels.html">
+      <span class="hotel-shortcut-text">
+        <strong>숙소 5곳 지도 &amp; 비교</strong>
+        <span>신사이바시 후보 5곳 위치·치안·빈대 한눈에 보기</span>
+      </span>
+      <span class="hotel-shortcut-go">지도·비교 열기 →</span>
+    </a>
 
     <div class="tabs-wrap">
       <div class="tabs" role="tablist">
@@ -1011,9 +1082,38 @@
 
     <!-- 3. 숙소 -->
     <section class="panel" id="panel-hotel">
+      <div class="card" id="hotel-map-card">
+        <span class="summary-tag tag-ke">숙소 비교</span>
+        <h2>신사이바시 후보 5곳 지도 &amp; 치안·빈대 비교</h2>
+        <p class="card-desc">아버님이 골라주신 신사이바시 숙소 5곳의 상대 위치와 치안·소음·빈대(베드버그)·후기를 한눈에 비교했어요. 지도 핀이나 숙소 이름을 누르면 위치와 상세 내용이 바뀌어요.</p>
+        <div class="hotel-rank">
+          <div class="hotel-rank-row good">
+            <span class="hotel-rank-pill">1순위</span>
+            <span class="hotel-rank-body"><span class="hotel-rank-name">호텔 코잔 신사이바시</span><br><span class="hotel-rank-note">한적한 골목 · 객실 넓은 편 · 4인 가족 만족도 높음</span></span>
+          </div>
+          <div class="hotel-rank-row good">
+            <span class="hotel-rank-pill">2순위</span>
+            <span class="hotel-rank-body"><span class="hotel-rank-name">신사이바시 아티 인 (알티인)</span><br><span class="hotel-rank-note">대욕장·사우나 · 글리코상 398m · 도보권</span></span>
+          </div>
+          <div class="hotel-rank-row mid">
+            <span class="hotel-rank-pill">무난</span>
+            <span class="hotel-rank-body"><span class="hotel-rank-name">하튼 호텔 신사이바시</span><br><span class="hotel-rank-note">신사이바시역 284m · 방음 주의</span></span>
+          </div>
+          <div class="hotel-rank-row mid">
+            <span class="hotel-rank-pill">가성비</span>
+            <span class="hotel-rank-body"><span class="hotel-rank-name">신사이바시 그랜드 호텔 오사카</span><br><span class="hotel-rank-note">조식·서비스 좋음 · 유흥가 인접은 주의</span></span>
+          </div>
+          <div class="hotel-rank-row warn">
+            <span class="hotel-rank-pill">5순위 · 비추천</span>
+            <span class="hotel-rank-body"><span class="hotel-rank-name">웰리나 호텔 프리미어 신사이바시</span><br><span class="hotel-rank-note">유흥가(소에몬초) 한복판 · 위생 편차 우려</span></span>
+          </div>
+        </div>
+        <a class="cta-btn" href="hotels.html">숙소 5곳 지도·비교 열기 →</a>
+      </div>
+
       <div class="card">
         <h2>숙소 후보 · 아직 선택 전이에요</h2>
-        <p class="card-desc">숙소는 아직 정해지지 않았어요. 아래 3개 구역을 비교해 두었으니, 마음에 드는 지역이 정해지면 그 주변 후보를 찾아 정리해 올게요.</p>
+        <p class="card-desc">숙소는 아직 정해지지 않았어요. 신사이바시 후보 5곳은 위 ‘숙소 5곳 지도·비교’에서 자세히 볼 수 있고, 아래는 3개 구역을 비교해 둔 내용이에요.</p>
         <ul class="info-list">
           <li><strong>난바 · 신사이바시</strong>: 도톤보리·쇼핑가가 도보권이어서 저녁에 먹고 노는 동선이 가장 편해요. 간사이공항에서 난카이 전철로 환승 없이 갈 수 있고, 교토·나라로 가는 전철 환승도 무난해요.</li>
           <li><strong>우메다</strong>: 오사카역·공항 리무진 버스가 있어 공항·근교(교토·고베) 이동이 편해요. 대형 백화점·지하 상가가 많고 난바보다 번화가가 정돈된 느낌이에요.</li>
@@ -1043,7 +1143,7 @@
           <li><strong>위탁수하물</strong>: 저가항공(LCC) 운임은 위탁수하물·좌석 지정이 별도 요금인 경우가 많아요. 예약 전에 포함 여부를 꼭 확인해 주세요.</li>
           <li><strong>대한항공 왕복</strong>: 기본 수하물 포함 여부를 예약 전에 확인해 주세요.</li>
           <li><strong>항공권</strong>: 아직 결정 전이에요. 가족 의견을 모아 정하면 이 페이지에 확정 내용을 올릴게요.</li>
-          <li><strong>숙소</strong>: 아직 미정이에요. 난바·신사이바시 / 우메다 / 덴노지 중 어디가 좋을지 의견 주세요.</li>
+          <li><strong>숙소</strong>: 아직 미정이에요. 신사이바시 후보 5곳(코잔·아티 인·하튼·그랜드·웰리나)의 위치·치안·빈대 비교를 <a href="hotels.html" style="color:var(--accent);font-weight:700;">숙소 5곳 지도·비교</a>에 정리해 두었어요. 난바·신사이바시 / 우메다 / 덴노지 중 어디가 좋을지 의견 주세요.</li>
           <li><strong>간사이공항 ↔ 시내 이동</strong>: 난바 방면은 난카이 전철, 우메다·신오사카 방면은 JR 하루카나 공항 리무진 버스를 이용할 수 있어요.</li>
         </ul>
       </div>
