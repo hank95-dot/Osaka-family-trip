@@ -161,6 +161,14 @@
   .kv-list { display: flex; flex-direction: column; gap: 8px; }
   .kv { font-size: 13.5px; line-height: 1.48; }
   .kv strong { display: inline-block; min-width: 68px; color: var(--quiet); font-weight: 600; }
+  .late-alert {
+    background: var(--amber-bg);
+    color: #6b3406;
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
   .maps-link {
     display: inline-flex;
     align-items: center;
@@ -229,7 +237,7 @@
   <a class="back-link" href="index.html">← 오사카 가족여행 홈으로</a>
   <header>
     <h1>오사카 숙소 5곳 비교 지도</h1>
-    <p>아버님이 골라주신 신사이바시 숙소 5곳의 상대 위치와 치안·빈대(베드버그)·후기 비교예요. 지도 번호나 아래 숙소를 누르면 구글 지도 핀이 이동해요.</p>
+    <p>아버님이 골라주신 신사이바시 숙소 5곳의 상대 위치와 치안·빈대(베드버그)·후기 비교예요. 지도 번호나 아래 숙소를 누르면 구글 지도 핀이 이동해요.<br><strong>1/13(수) KE739 22:45 간사이 도착 기준 · 심야 체크인 가능 여부 꼭 확인하세요.</strong></p>
   </header>
 
   <section class="card">
@@ -263,7 +271,7 @@
     <div class="dist-row" id="dDist"></div>
     <div class="kv-list" id="dDetails"></div>
     <a id="dLink" class="maps-link" target="_blank" rel="noopener">구글 지도에서 크게 보기</a>
-    <p class="note">지도 위 거리는 직선거리예요(실제 도보는 약 1.2~1.3배 정도). 지도가 바로 안 보이면 아래 '구글 지도에서 크게 보기' 버튼을 눌러 확인하세요.</p>
+    <p class="note">지도 위 거리는 직선거리예요(실제 도보는 약 1.2~1.3배 정도). 지도가 바로 안 보이면 위 '구글 지도에서 크게 보기' 버튼을 눌러 확인하세요.</p>
   </section>
 
   <section class="card">
@@ -303,6 +311,7 @@ const HOTELS = [
     dist: { station: '434m', glico: '733m', namba: '1,325m' },
     location: '신사이바시·나가호리바시역 사이 비교적 한적한 골목. 번화가와 가깝지만 밤에 훨씬 조용함.',
     safety: '주변이 차분해 부모님 모시고 밤에 걸어 다니기 5곳 중 가장 무난. 다만 프런트가 24시간이 아닌 점(08:00~23:00) 참고.',
+    alert: '1/13(수) KE739가 22:45 도착이라 자정 전후 체크인 예상 → 예약 전 심야 체크인 가능 여부 필수 확인! (프런트 08:00~23:00, 구글 정보 기준)',
     bugs: '해외 분석(OKstays)·BED BUGS JAPAN 기준 최근 빈대/해충 보고 없음. 일부 후기에서 욕실 곰팡이·냄새 언급 있음.',
     family: '일본 비즈니스 호텔 치고 객실이 넓은 편이라 캐리어 펴기 편하고, 3~4인 가족 만족도가 높음. 방음·욕실 크기만 감안하면 최선.'
   },
@@ -473,6 +482,7 @@ function renderList() {
       <span class="row-body">
         <span class="row-title">${h.name} <span class="row-tag" style="${tagStyle}">${h.statusLabel}</span></span>
         <span class="row-meta">${h.rating} · 신사이바시역 ${h.dist.station} · 글리코상 ${h.dist.glico}</span>
+        ${h.alert ? '<span class="row-meta" style="color:var(--amber);font-weight:700">⚠️ 1/13(수) 심야 체크인 확인 필요</span>' : ''}
       </span>
     </button>`;
   }).join('');
@@ -501,6 +511,7 @@ function renderDetail(updateFrame) {
     <div class="dist-item"><div class="dist-label">난카이난바역</div><div class="dist-val">${h.dist.namba}</div></div>
   `;
   document.getElementById('dDetails').innerHTML = `
+    ${h.alert ? `<div class="late-alert"><strong>⚠️ ${h.alert}</strong></div>` : ''}
     <div class="kv"><strong>위치 장점</strong>${h.location}</div>
     <div class="kv"><strong>치안·소음</strong>${h.safety}</div>
     <div class="kv"><strong>빈대·벌레</strong>${h.bugs}</div>

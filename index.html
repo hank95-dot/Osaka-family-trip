@@ -158,6 +158,131 @@
       font-size: 14px;
     }
 
+    /* Confirmed flights (2026-12-31 발권) */
+    .badge.ok { background: var(--ok-soft); color: var(--ok); }
+    .meta-sub { margin-top: 2px; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    .top-alert {
+      margin-top: 14px;
+      background: var(--warm-soft);
+      border: 1px solid #f3ddb0;
+      color: #6b3406;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .top-alert strong { color: #542804; }
+
+    .confirmed-card {
+      border-color: #bfe6c9;
+      background: linear-gradient(180deg, #f2fcf5 0%, #ffffff 130px);
+    }
+    .leg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .leg {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      min-width: 0;
+    }
+    .leg-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ok);
+      background: var(--ok-soft);
+      border-radius: 999px;
+      padding: 2px 9px;
+      margin-bottom: 8px;
+    }
+    .leg-airline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .leg-route {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .leg-point { min-width: 0; }
+    .leg-point.to { text-align: right; }
+    .leg-time {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .leg-time .next-day {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--warm);
+      margin-left: 3px;
+      vertical-align: middle;
+    }
+    .leg-airport {
+      margin-top: 2px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .leg-airport strong { color: var(--text); }
+    .leg-arrow { color: var(--muted); font-size: 18px; font-weight: 700; }
+    .leg-dur {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .check-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+    .check-list li { margin-bottom: 6px; }
+    .check-list li:last-child { margin-bottom: 0; }
+
+    /* Reference (pre-booking) comparison, collapsed */
+    details.ref-flights { margin-bottom: 14px; }
+    details.ref-flights > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    details.ref-flights > summary::-webkit-details-marker { display: none; }
+    details.ref-flights > summary .sum-open {
+      flex: 0 0 auto;
+      color: var(--accent);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    details.ref-flights > summary .sum-open::after { content: '펼치기 ▾'; }
+    details.ref-flights[open] > summary { margin-bottom: 14px; }
+    details.ref-flights[open] > summary .sum-open::after { content: '접기 ▴'; }
+
     /* Summary compare row */
     .compare-grid {
       display: grid;
@@ -563,6 +688,8 @@
       .meta-grid { grid-template-columns: 1fr; gap: 8px; }
       .compare-grid { grid-template-columns: 1fr; }
       .day-list { grid-template-columns: 1fr; }
+      .leg-grid { grid-template-columns: 1fr; }
+      .leg-time { font-size: 22px; }
       .flight-row {
         grid-template-columns: 1fr auto;
         gap: 6px 10px;
@@ -593,23 +720,31 @@
           <h1>오사카 가족여행 2027</h1>
           <p class="subtitle">가족분들이 편하게 열어 보실 수 있는 여행 정보 정리 페이지예요.</p>
         </div>
-        <span class="badge">업데이트: 2026.12.31</span>
+        <span class="badge ok">항공권 확정 · 2026.12.31</span>
       </div>
       <div class="meta-grid">
         <div class="meta-box">
           <div class="meta-label">일정</div>
-          <div class="meta-val">1월 14일(목) ~ 17일(일) · 3박 4일</div>
+          <div class="meta-val">2027.01.13(수) ~ 01.16(토) · 3박 4일</div>
+          <div class="meta-sub">1/17(일) 01:20 인천 도착</div>
         </div>
         <div class="meta-box">
-          <div class="meta-label">인원 · 출발</div>
-          <div class="meta-val">성인 4명 · 인천(ICN) / 김포(GMP) ↔ 간사이공항(KIX)</div>
+          <div class="meta-label">확정 항공편 · 성인 4명</div>
+          <div class="meta-val">KE739 (1/13) · TW308 (1/16)</div>
+          <div class="meta-sub">인천(ICN) ↔ 간사이(KIX)</div>
         </div>
         <div class="meta-box">
           <div class="meta-label">여행지</div>
           <div class="meta-val">오사카 · 간사이 (KIX)</div>
+          <div class="meta-sub">항공권 발권 완료</div>
         </div>
       </div>
     </header>
+
+    <div class="top-alert">
+      <strong>⚠️ 1/13(수) 심야 체크인 확인 필요</strong><br>
+      1/13(수) KE739가 간사이공항에 <strong>22:45 도착</strong>해 숙소 체크인이 자정 전후가 될 수 있어요. 호텔 코잔 신사이바시는 프런트 운영이 <strong>08:00~23:00</strong>(구글 정보 기준)이라, 예약 전에 <strong>심야 체크인 가능 여부</strong>를 꼭 확인해 주세요. 1/17(일) <strong>01:20 인천 도착</strong> 후 심야 귀가 교통도 미리 정해야 해요.
+    </div>
 
     <a class="hotel-shortcut" href="hotels.html">
       <span class="hotel-shortcut-text">
@@ -621,15 +756,70 @@
 
     <div class="tabs-wrap">
       <div class="tabs" role="tablist">
-        <button class="tab-btn active" type="button" data-tab="flights" role="tab" aria-selected="true">항공권 비교</button>
-        <button class="tab-btn" type="button" data-tab="schedule" role="tab" aria-selected="false">3박 4일 일정 초안</button>
+        <button class="tab-btn active" type="button" data-tab="flights" role="tab" aria-selected="true">확정 항공편</button>
+        <button class="tab-btn" type="button" data-tab="schedule" role="tab" aria-selected="false">3박 4일 일정</button>
         <button class="tab-btn" type="button" data-tab="hotel" role="tab" aria-selected="false">숙소 후보</button>
         <button class="tab-btn" type="button" data-tab="notice" role="tab" aria-selected="false">가족 공지</button>
       </div>
     </div>
 
-    <!-- 1. 항공권 비교 -->
+    <!-- 1. 확정 항공편 -->
     <section class="panel active" id="panel-flights">
+      <div class="card confirmed-card" id="confirmed-flights">
+        <span class="summary-tag tag-low">항공권 확정 · 2026.12.31 발권</span>
+        <h2>확정 항공편 · 2027.01.13(수) ~ 01.16(토) (3박 4일)</h2>
+        <p class="card-desc">성인 4명 · 인천 출발 · 대한항공 가는 편 + 트리니티항공 오는 편이에요. 귀국편은 1/17(일) 새벽 01:20 인천 도착이에요.</p>
+        <div class="leg-grid">
+          <div class="leg">
+            <span class="leg-label">가는 편 · 1/13(수)</span>
+            <div class="leg-airline">대한항공 <span class="pill ke">KE739</span></div>
+            <div class="leg-route">
+              <div class="leg-point">
+                <div class="leg-time">21:00</div>
+                <div class="leg-airport"><strong>인천 ICN</strong><br>제2터미널 출발</div>
+              </div>
+              <div class="leg-arrow">→</div>
+              <div class="leg-point to">
+                <div class="leg-time">22:45</div>
+                <div class="leg-airport"><strong>간사이 KIX</strong><br>제1터미널 도착</div>
+              </div>
+            </div>
+            <div class="leg-dur">비행 1시간 45분</div>
+          </div>
+          <div class="leg">
+            <span class="leg-label">오는 편 · 1/16(토)</span>
+            <div class="leg-airline">트리니티항공 <span class="pill">TW308</span></div>
+            <div class="leg-route">
+              <div class="leg-point">
+                <div class="leg-time">23:10</div>
+                <div class="leg-airport"><strong>간사이 KIX</strong><br>제1터미널 출발</div>
+              </div>
+              <div class="leg-arrow">→</div>
+              <div class="leg-point to">
+                <div class="leg-time">01:20<span class="next-day">1/17(일)</span></div>
+                <div class="leg-airport"><strong>인천 ICN</strong><br>제1터미널 도착</div>
+              </div>
+            </div>
+            <div class="leg-dur">비행 2시간 10분</div>
+          </div>
+        </div>
+        <div class="note-box">
+          <strong>유의사항 · 꼭 확인해 주세요</strong>
+          <ul class="check-list">
+            <li><strong>1/13(수) 심야 체크인</strong>: 22:45 간사이 도착 → 입국심사·수하물 수령 후 시내 도착은 자정 전후 예상. ‘호텔 코잔 신사이바시’는 프런트 운영이 08:00~23:00(구글 정보 기준)이라 <strong>심야 체크인 가능 여부를 예약 전에 꼭 확인</strong>해야 해요.</li>
+            <li><strong>1/16(토) 공항 이동</strong>: 23:10 출발이니 출발 2시간 전(약 21:10)까지 간사이공항 제1터미널 도착을 목표로 하세요.</li>
+            <li><strong>1/17(일) 새벽 귀가</strong>: 01:20 인천 제1터미널 도착. 자차·택시·심야공항버스 등 귀가 방법을 미리 정해 주세요.</li>
+            <li><strong>수하물</strong>: 트리니티항공(오는 편)의 위탁수하물·좌석 지정 포함 여부를 항공권에서 확인해 주세요.</li>
+          </ul>
+        </div>
+      </div>
+
+      <details class="ref-flights">
+        <summary>
+          <span>참고 · 발권 전 인천/김포 항공권 비교표 (1/14~17 기준)</span>
+          <span class="sum-open"></span>
+        </summary>
+
       <div class="card">
         <h2>인천(ICN) vs 김포(GMP) 핵심 비교</h2>
         <p class="card-desc">성인 4명 왕복 직항 · 세금·수수료 포함 총액이에요. ‘+’ 앞이 가는 편(목), 뒤가 오는 편(일)이에요. (인천 2026-12-27 14:02 · 김포 14:51 조회)</p>
@@ -1027,36 +1217,38 @@
 
         <a class="cta-btn" href="https://www.google.com/travel/flights?q=Flights+to+KIX+from+GMP+on+2027-01-14+through+2027-01-17+for+4+adults+nonstop&hl=ko&curr=KRW" target="_blank" rel="noopener">김포(GMP) 출발 Google 항공편에서 보기</a>
       </div>
+      </details>
     </section>
 
     <!-- 2. 일정 -->
     <section class="panel" id="panel-schedule">
       <div class="card">
-        <h2>3박 4일 일정 초안</h2>
-        <p class="card-desc">아직 확정 전 초안이에요. 항공권·숙소가 정해지면 도착·귀국 시간과 위치에 맞춰 다듬어 올릴게요.</p>
+        <h2>3박 4일 일정 (확정 항공편 기준)</h2>
+        <p class="card-desc">확정된 항공편 시간(KE739 · TW308)에 맞춘 초안이에요. 방문 장소는 가족 의견에 따라 다듬어 올릴게요.</p>
         <div class="day-list">
           <div class="day-card">
             <div class="day-head">
               <span class="day-title">1일차</span>
-              <span class="day-date">1월 14일(목)</span>
+              <span class="day-date">1월 13일(수)</span>
             </div>
-            <div class="day-item">인천국제공항 출발 → 오사카 간사이공항(KIX) 오전 도착</div>
-            <div class="day-item">간사이공항 → 난바 이동 · 숙소에 짐 맡기기 / 체크인</div>
-            <div class="day-item">난바·도톤보리 산책 · 저녁 식사</div>
+            <div class="day-item"><span class="opt">19:00</span>인천공항 제2터미널 도착 권장 (출발 2시간 전)</div>
+            <div class="day-item"><span class="opt">21:00</span>인천 T2 출발 · 대한항공 KE739</div>
+            <div class="day-item"><span class="opt">22:45</span>간사이공항 T1 도착 → 입국심사 · 수하물 수령</div>
+            <div class="day-item">시내 이동 · 숙소 체크인(자정 전후) → 취침</div>
           </div>
           <div class="day-card">
             <div class="day-head">
               <span class="day-title">2일차</span>
-              <span class="day-date">1월 15일(금)</span>
+              <span class="day-date">1월 14일(목)</span>
             </div>
             <div class="day-item"><span class="opt">오사카 시내</span>오사카성 · 우메다 · 신세카이 코스</div>
             <div class="day-item"><span class="opt">또는</span>교토(후시미이나리·기요미즈데라) 또는 나라(사슴공원·도다이지) 당일치기</div>
-            <div class="day-item day-empty">가족 의견에 따라 선택 (확정 전)</div>
+            <div class="day-item day-empty">전날 늦게 도착하니 오전은 여유 있게 시작해도 좋아요 (확정 전)</div>
           </div>
           <div class="day-card">
             <div class="day-head">
               <span class="day-title">3일차</span>
-              <span class="day-date">1월 16일(토)</span>
+              <span class="day-date">1월 15일(금)</span>
             </div>
             <div class="day-item"><span class="opt">선택 A</span>유니버설 스튜디오 재팬(USJ) 종일</div>
             <div class="day-item"><span class="opt">선택 B</span>교토 또는 고베 당일치기</div>
@@ -1065,17 +1257,20 @@
           <div class="day-card">
             <div class="day-head">
               <span class="day-title">4일차</span>
-              <span class="day-date">1월 17일(일)</span>
+              <span class="day-date">1월 16일(토)</span>
             </div>
-            <div class="day-item">이른 아침 체크아웃 → 간사이공항(KIX) 이동</div>
-            <div class="day-item">오전 귀국편 탑승 → 인천국제공항 도착</div>
-            <div class="day-item day-empty">귀국편 시간에 맞춰 공항 이동 시간 확정 예정</div>
+            <div class="day-item">오전 체크아웃 → 숙소에 짐 보관 → 여유 일정(쇼핑·맛집)</div>
+            <div class="day-item"><span class="opt">21:10</span>간사이공항 T1 도착 목표 (출발 2시간 전)</div>
+            <div class="day-item"><span class="opt">23:10</span>간사이 T1 출발 · 트리니티항공 TW308</div>
+            <div class="day-item"><span class="opt">1/17 01:20</span>인천 T1 도착 → 귀가</div>
           </div>
         </div>
         <div class="note-box">
-          <strong>초안이라 참고만 해 주세요</strong><br>
-          • 2·3일차 코스는 가족 의견에 따라 바뀔 수 있어요.<br>
-          • 간사이공항에서 난바까지는 난카이 전철로 약 40~50분, 신오사카(우메다)로는 JR 하루카로 이동할 수 있어요.
+          <strong>알아두실 점</strong><br>
+          • 1일차는 22:45 간사이공항 도착이라 시내 도착이 자정 전후예요. 숙소 심야 체크인과 공항에서 시내로 가는 막차 시간을 미리 확인해 주세요.<br>
+          • 4일차는 23:10 출발(1/17 01:20 인천 도착)이라 짐을 숙소에 맡기고 저녁까지 여유 있게 움직일 수 있어요. 다만 새벽 귀가 교통(자차·택시·심야공항버스)은 미리 정해 주세요.<br>
+          • 간사이공항에서 난바까지는 난카이 전철로 약 40~50분, 신오사카(우메다)로는 JR 하루카로 이동할 수 있어요.<br>
+          • 2·3일차 코스는 가족 의견에 따라 바뀔 수 있어요.
         </div>
       </div>
     </section>
@@ -1089,7 +1284,7 @@
         <div class="hotel-rank">
           <div class="hotel-rank-row good">
             <span class="hotel-rank-pill">1순위</span>
-            <span class="hotel-rank-body"><span class="hotel-rank-name">호텔 코잔 신사이바시</span><br><span class="hotel-rank-note">한적한 골목 · 객실 넓은 편 · 4인 가족 만족도 높음</span></span>
+            <span class="hotel-rank-body"><span class="hotel-rank-name">호텔 코잔 신사이바시</span><br><span class="hotel-rank-note">한적한 골목 · 객실 넓은 편 · 4인 가족 만족도 높음<br><strong style="color:#b45309;">1/13(수) 자정 전후 체크인 예상 — 프런트 08:00~23:00, 심야 체크인 확인 필수</strong></span></span>
           </div>
           <div class="hotel-rank-row good">
             <span class="hotel-rank-pill">2순위</span>
@@ -1119,11 +1314,12 @@
           <li><strong>우메다</strong>: 오사카역·공항 리무진 버스가 있어 공항·근교(교토·고베) 이동이 편해요. 대형 백화점·지하 상가가 많고 난바보다 번화가가 정돈된 느낌이에요.</li>
           <li><strong>덴노지</strong>: 공항 접근이 좋고(하루카·난카이) 공원·동물원·시장이 가까워요. 상대적으로 숙박비 부담이 적은 편이지만, 번화가까지는 전철로 이동해야 해요.</li>
           <li><strong>객실 형태</strong>: 성인 4명이라 트윈 2실(연결 또는 같은 층)이나 4인 패밀리룸·패밀리 트윈 기준으로 찾는 게 좋아요. 일본 호텔은 1실 정원이 2명인 경우가 많아 인원 조건을 꼭 확인해야 해요.</li>
-          <li><strong>예약 전 확인할 점</strong>: 4인 1실 가능 여부, 조식 포함 여부, 체크인·체크아웃 시간, 짐 보관 가능 여부, 공항 이동 수단.</li>
+          <li><strong>1/13(수) 심야 체크인 (꼭 확인)</strong>: 확정 항공편 KE739가 22:45 간사이공항에 도착해 체크인이 자정 전후가 돼요. ‘호텔 코잔 신사이바시’는 프런트 운영이 08:00~23:00(구글 정보 기준)이라, 예약 전에 심야 체크인 가능 여부를 꼭 확인해 주세요.</li>
+          <li><strong>예약 전 확인할 점</strong>: 4인 1실 가능 여부, 조식 포함 여부, 체크인·체크아웃 시간(특히 1/13 심야 도착), 짐 보관 가능 여부, 공항 이동 수단.</li>
         </ul>
         <div class="note-box">
           <strong>안내</strong><br>
-          아직 가격을 조회하지 않았어요. 지역과 예산(1박 기준)을 정해 주시면 실제 요금과 함께 비교표로 올려 둘게요.
+          1/13(수) KE739 22:45 간사이 도착 기준으로, 체크인이 자정 전후가 예상돼요. 예약 전에 <strong>심야 체크인 가능 여부</strong>를 꼭 확인해 주세요. 아직 가격을 조회하지 않았어요. 지역과 예산(1박 기준)을 정해 주시면 실제 요금과 함께 비교표로 올려 둘게요.
         </div>
       </div>
     </section>
@@ -1131,18 +1327,22 @@
     <!-- 4. 가족 공지 -->
     <section class="panel" id="panel-notice">
       <div class="change-box">
-        <div class="when">2026.12.27 업데이트</div><br>
-        <strong>여행지가 후쿠오카에서 오사카(간사이공항 KIX)로 변경됐어요.</strong><br>
-        일정은 그대로 1월 14일(목) ~ 17일(일) 3박 4일, 성인 4명 인천 출발이에요. 항공권 비교도 오사카 간사이공항 기준으로 다시 정리했어요.
+        <div class="when">2026.12.31 업데이트</div><br>
+        <strong>항공권이 확정됐어요 · 여행 기간이 1월 13일(수) ~ 16일(토) 3박 4일로 바뀌었어요.</strong><br>
+        가는 편: 1/13(수) 대한항공 KE739 · 인천 T2 21:00 → 간사이 T1 22:45<br>
+        오는 편: 1/16(토) 트리니티항공 TW308 · 간사이 T1 23:10 → 인천 T1 1/17(일) 01:20 도착<br>
+        여행지는 오사카(간사이공항 KIX) 그대로, 성인 4명 인천 출발이에요. 항공권 비교표는 ‘확정 항공편’ 탭 아래 참고용으로 접어 두었어요.
       </div>
 
       <div class="card">
         <h2>가족 톡방 안내 · 체크리스트</h2>
         <ul class="info-list">
-          <li><strong>여권 유효기간</strong>: 출국일 기준 6개월 이상 남았는지 미리 확인해 주세요.</li>
-          <li><strong>위탁수하물</strong>: 저가항공(LCC) 운임은 위탁수하물·좌석 지정이 별도 요금인 경우가 많아요. 예약 전에 포함 여부를 꼭 확인해 주세요.</li>
-          <li><strong>대한항공 왕복</strong>: 기본 수하물 포함 여부를 예약 전에 확인해 주세요.</li>
-          <li><strong>항공권</strong>: 아직 결정 전이에요. 가족 의견을 모아 정하면 이 페이지에 확정 내용을 올릴게요.</li>
+          <li><strong>여권 유효기간</strong>: 출국일(1/13) 기준 6개월 이상 남았는지 미리 확인해 주세요.</li>
+          <li><strong>항공권 확정</strong>: 1/13(수) 대한항공 KE739(인천 T2 21:00 → 간사이 T1 22:45) / 1/16(토) 트리니티항공 TW308(간사이 T1 23:10 → 인천 T1 1/17 01:20). 인천 출발은 19:00까지, 간사이 출발은 21:10까지 공항 도착을 목표로 해요.</li>
+          <li><strong>수하물</strong>: 트리니티항공(오는 편)의 위탁수하물·좌석 지정 포함 여부를 항공권에서 확인해 주세요. 대한항공 가는 편도 수하물 규정을 확인해 주세요.</li>
+          <li><strong>심야 체크인 (꼭 확인)</strong>: 1/13(수) 22:45 간사이 도착 → 입국심사·수하물 후 시내 도착은 자정 전후 예상. ‘호텔 코잔 신사이바시’는 프런트 운영이 08:00~23:00(구글 정보 기준)이라, 숙소에 <strong>심야 체크인 가능 여부</strong>를 예약 전에 꼭 확인해 주세요.</li>
+          <li><strong>공항 막차·심야 이동</strong>: 1/13 22:45 도착 후 난바 방면 난카이 전철 막차 시간을 확인해 주세요. 막차를 놓치면 공항 리무진 버스·택시·우버 같은 대안을 미리 알아두면 좋아요.</li>
+          <li><strong>귀가 교통 (1/17 새벽)</strong>: 1/17(일) 01:20 인천 T1 도착이에요. 자차·택시·심야공항버스 중 귀가 방법을 미리 정해 주세요.</li>
           <li><strong>숙소</strong>: 아직 미정이에요. 신사이바시 후보 5곳(코잔·아티 인·하튼·그랜드·웰리나)의 위치·치안·빈대 비교를 <a href="hotels.html" style="color:var(--accent);font-weight:700;">숙소 5곳 지도·비교</a>에 정리해 두었어요. 난바·신사이바시 / 우메다 / 덴노지 중 어디가 좋을지 의견 주세요.</li>
           <li><strong>간사이공항 ↔ 시내 이동</strong>: 난바 방면은 난카이 전철, 우메다·신오사카 방면은 JR 하루카나 공항 리무진 버스를 이용할 수 있어요.</li>
         </ul>
@@ -1159,7 +1359,7 @@
     </section>
 
     <footer class="footer">
-      오사카 가족여행 보드 · 2026-12-27 기준 (인천 14:02 · 김포 14:51)<br>
+      오사카 가족여행 보드 · 2026-12-31 업데이트 (항공권 확정: 1/13 KE739 · 1/16 TW308)<br>
       항공권 요금은 실시간 변동될 수 있습니다.
     </footer>
   </div>
