@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>오사카 숙소 5곳 비교 지도</title>
+<title>오사카 1/13~15 숙소 비교 · 심야 교통</title>
 <style>
   :root {
     --ground: #F6F5F1;
@@ -230,17 +230,112 @@
   .tip-box p { margin: 0 0 6px; }
   .tip-box p:last-child { margin-bottom: 0; }
   .note { font-size: 12px; color: var(--quiet); line-height: 1.45; margin-top: 8px; }
+
+  .fresh-title { font-size:23px; margin:0 0 8px; letter-spacing:-.025em; }
+  .fresh-desc { color:var(--quiet); line-height:1.6; font-size:15px; margin:0; }
+  .choice-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:13px; }
+  .choice { background:var(--fill); padding:14px; border-radius:14px; font-size:15px; line-height:1.5; }
+  .choice h3 {font-size:18px;margin:0 0 5px}
+  .choice.namba {background:var(--green-bg)} .choice.shin {background:#EAF1FD}
+  .timeline {list-style:none; margin:0; padding:0; display:grid; gap:8px}
+  .timeline li {display:grid;grid-template-columns:86px 1fr;align-items:start;gap:10px;font-size:15.5px;line-height:1.45}
+  .timeline b {color:var(--green);font-size:17px}
+  .taxi-grid {display:grid;gap:7px; margin:14px 0}
+  .taxi-line {display:flex;justify-content:space-between;gap:10px;background:var(--fill);padding:12px;border-radius:12px; font-size:15px}
+  .taxi-line b {white-space:nowrap}
+  .fresh-links {display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .fresh-links a {color:var(--blue);font-weight:700;font-size:14px;padding:7px 0}
+  .fresh-buttons {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .fresh-buttons .maps-link {margin:0;min-width:0;text-align:center;font-size:14px;min-height:46px}
+  .fresh-buttons a.book {background:var(--key);color:white}
+  .fresh-selected {border:1px solid #DADFD7;border-radius:16px;padding:14px}
+  .fresh-selected h3 {font-size:19px; margin:0 0 4px}
+  .fresh-price {display:flex;flex-wrap:wrap;align-items:baseline;gap:8px; margin:8px 0;color:var(--green)}
+  .fresh-price strong{font-size:26px;line-height:1.2;letter-spacing:-.04em}
+  .fresh-price span{font-size:14px;color:var(--quiet)}
+  .fresh-detail-copy {font-size:15px;line-height:1.6;display:grid;gap:9px}
+  .fresh-detail-copy p {margin:0}
+  .fresh-detail-copy b {color:var(--quiet)}
+  .fresh-hotel-list {display:grid;gap:9px}
+  .fresh-hotel {display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:start;gap:10px;cursor:pointer;width:100%;text-align:left;background:var(--fill);border:2px solid transparent;border-radius:16px;color:var(--text);font:inherit;padding:12px;}
+  .fresh-hotel.active {border-color:var(--key);background:#fff}
+  .fresh-hotel .row-name {font-size:15.5px;font-weight:800;line-height:1.35}
+  .fresh-hotel .row-sub {font-size:13px;color:var(--quiet);display:block;margin-top:4px;line-height:1.5}
+  .fresh-hotel .row-price {font-size:17px;line-height:1.35;text-align:right;white-space:nowrap;font-weight:800;color:var(--green)}
+  .fresh-hotel .row-price small{display:block;font-size:12px;color:var(--quiet);font-weight:500}
+  .archive-details {background:var(--card);border-radius:20px;padding:16px;margin-top:4px}
+  .archive-details summary {font-weight:750;font-size:16px;cursor:pointer;line-height:1.5}
+  .archive-details[open] summary{margin-bottom:12px}
+  .archive-details > .card {border:1px solid #E4E1D8;margin-top:12px;padding:12px}
+  .fresh-map-pin:focus-visible, .fresh-hotel:focus-visible {outline:3px solid var(--blue);outline-offset:2px}
+  @media(max-width:390px){body{padding:12px 9px 30px}.card{padding:13px}.choice-grid{gap:7px}.choice{font-size:14px;padding:10px}.fresh-hotel{gap:8px;padding:10px;grid-template-columns:28px minmax(0,1fr) auto}.fresh-hotel .row-name{font-size:14px}.fresh-hotel .row-price{font-size:16px}.fresh-title{font-size:21px}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
   <a class="back-link" href="index.html">← 오사카 가족여행 홈으로</a>
-  <header>
-    <h1>오사카 숙소 5곳 비교 지도</h1>
-    <p>아버님이 골라주신 신사이바시 숙소 5곳의 상대 위치와 치안·빈대(베드버그)·후기 비교예요. 지도 번호나 아래 숙소를 누르면 구글 지도 핀이 이동해요.<br><strong>1/13(수) KE739 22:45 간사이 도착 기준 · 심야 체크인 가능 여부 꼭 확인하세요.</strong></p>
-  </header>
+  <header><h1>오사카 숙소 선택 · 1/13~15</h1><p>성인 4명 · 실제 2박 요금 · 난바와 신사이바시 비교 · 공항 심야 이동까지 한눈에.</p></header>
 
-  <a class="back-link" href="ryokan.html" style="background:var(--amber-bg);border-color:#f3ddb0;color:#6b3406;">♨️ 1/15 마지막 밤 간사이공항 료칸·온천 4곳 비교 보기 →</a>
+  <a class="back-link" href="ryokan.html" style="background:var(--amber-bg);border-color:#f3ddb0;color:#6b3406;">♨️ 1/15 마지막 밤 교토 토게츠테이 예약 완료 · 상세 보기 →</a>
+
+
+  <section class="card" id="new-compare">
+    <h2 class="fresh-title">난바 vs. 신사이바시</h2>
+    <p class="fresh-desc">1월 13일(수) 체크인 → 15일(금) 체크아웃 · 성인 4명 · 2박. 15일 밤은 교토 아라시야마 토게츠테이 예약 완료! 이번에는 첫 2박 중 합리적인 숙소를 고릅니다.</p>
+    <div class="choice-grid">
+      <div class="choice namba"><h3>난바</h3><b>첫날 공항 이동 편리</b><br>난카이 난바 도착 후 도보. 구로몬시장·덴덴타운·도톤보리 접근 좋음.</div>
+      <div class="choice shin"><h3>신사이바시</h3><b>둘째 날 쇼핑·관광 편리</b><br>난바에서 심야 택시 10~15분. 상점가·도톤보리 도보권.</div>
+    </div>
+    <p class="note">난바와 신사이바시는 지하철 한 정거장 차이. 첫날만 택시를 타면 어느 지역이든 가능합니다.</p>
+  </section>
+  <section class="card" id="airport-transfer">
+    <h2 class="fresh-title">1/13 밤 공항 이동</h2>
+    <ol class="timeline">
+      <li><b>22:45</b><span>간사이공항 T1 도착 (KE739)</span></li>
+      <li><b>23:30경</b><span>입국·수하물 수령 예상 (소요시간 변동 가능)</span></li>
+      <li><b>23:55</b><span>난카이 공항급행 막차 · 환승 없음</span></li>
+      <li><b>00:39</b><span>난카이 난바역 도착 · 4명 ¥3,880 (약 3.2만 원)</span></li>
+    </ol>
+    <h3 style="font-size:17px;margin:18px 0 4px">난바역 → 신사이바시 숙소: 심야 택시</h3>
+    <div class="taxi-grid">
+      <div class="taxi-line"><span>일반 택시 1대 (짐 적재 가능 시)</span><b>¥1,600~2,000</b></div>
+      <div class="taxi-line"><span>대형 밴 1대 (GO 앱)</span><b>¥2,300~3,500</b></div>
+      <div class="taxi-line"><span>일반 택시 2대 (2명씩)</span><b>¥3,200~4,000</b></div>
+    </div>
+    <p class="fresh-desc"><b>캐리어 4개면 대형 밴 또는 택시 2대.</b> 난카이 난바역 북쪽·중앙 출구에서 난바파크스도리 택시 승강장을 이용할 수 있지만, 새벽 즉시 탑승은 보장되지 않습니다. GO는 대형 밴 호출 가능, 차량 및 요금은 현장에서 확인.</p>
+    <div class="late-alert" style="margin-top:12px"><b>막차를 놓쳤을 때:</b> T1 00:15 우메다행 심야버스(01:13 도착) · 4인 ¥10,800 (약 8.8만 원) + 호텔까지 택시. 그날 밤 체크인 시간을 미리 알리세요.</div>
+    <div class="fresh-links"><a href="https://kensaku.nankai.co.jp/sp/T5?d=1&amp;dw=0&amp;slCode=311-2" target="_blank" rel="noopener">난카이 공식 시간표</a><a href="https://www.osaka-tc.or.jp/chief_stand.html" target="_blank" rel="noopener">택시 승강장</a><a href="https://go.goinc.jp/ko/lp/inbound" target="_blank" rel="noopener">GO 택시</a><a href="https://support.go.goinc.jp/hc/en-us/articles/39065999486233-About-Van-Large-Vehicle" target="_blank" rel="noopener">대형 밴 안내</a><a href="https://www.kate.co.jp/en/timetable/detail/UM" target="_blank" rel="noopener">심야버스 공식</a></div>
+  </section>
+  <section class="card">
+    <h2 class="fresh-title">새 후보 6곳 지도</h2>
+    <p class="fresh-desc">번호를 누르면 아래 지도가 선택한 호텔로 이동해요. 실제 도로가 아닌 상대 위치입니다.</p>
+    <div class="svg-map-box" style="margin-top:12px">
+      <svg id="freshMap" viewBox="0 0 360 370" role="group" aria-label="난바, 신사이바시 호텔 여섯 곳 위치"></svg>
+    </div>
+    <div class="map-legend"><span><i class="dot" style="background:#147A4C"></i> 난바</span><span><i class="dot" style="background:#1D5BD6"></i> 신사이바시</span><span>■ 지하철역/난카이역</span></div>
+    <div class="fresh-selected" id="freshSelected" style="margin-top:13px" aria-live="polite">
+      <div id="freshInfo"></div>
+      <div class="gmap-wrap"><iframe id="freshFrame" title="선택한 숙소 구글 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="fresh-buttons"><a id="freshGoogle" class="maps-link" target="_blank" rel="noopener">구글 지도</a><a id="freshBooking" class="maps-link book" target="_blank" rel="noopener">예약 가능 객실·요금</a></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2 class="fresh-title">4인 2박 실제 가격 비교</h2>
+    <p class="fresh-desc" style="margin-bottom:12px">1월 1일 새벽 Ikyu에서 조회한 예약 가능 객실입니다. 숙박 전체 기본가와 조건부 할인 적용 시 요금을 표시합니다. 100엔≈817원, 숙박세·교통비 별도.</p>
+    <div id="freshList" class="fresh-hotel-list"></div>
+    <div class="tip-box" style="margin-top:12px;font-size:15px">
+      <b>추천:</b> 난바 가성비는 파 이스트, 조용한 주변과 넓은 객실은 리치몬드. 신사이바시는 헨나(조식 포함, 심야 체크인 사전 확인 후)가 괜찮습니다. 할인 및 취소 조건은 결제 전 확인하세요.
+    </div>
+  </section>
+  <section class="card">
+    <h2 class="fresh-title">빈대·치안 확인</h2>
+    <p class="fresh-desc">추천 후보 6개 지점의 공개 빈대 신고 목록은 확인했지만 빈대가 없다고 보장할 수는 없습니다. APA 난바역 히가시는 과거 작은 벌레·나방 후기 한 건이 있으며 빈대라고 확인된 것은 아닙니다. 신사이바시 동쪽 유흥가에서는 호객을 피하고 밝은 큰길로 이동하세요. 체크인 후 침대 모서리와 헤드보드 틈을 살펴보세요.</p>
+    <div class="fresh-links"><a href="https://bedbugsjapan.com/areas/osaka/osaka-city/" target="_blank" rel="noopener">오사카 공개 신고 목록</a><a href="https://www.police.pref.osaka.lg.jp/ochikakunokeisatsusho/keisatsushobetsujoho/8/1/16201.html" target="_blank" rel="noopener">오사카 경찰 주의 안내</a><a href="https://global.hennnahotel.com/en/shinsaibashi/faq/" target="_blank" rel="noopener">헨나 심야 체크인 FAQ</a></div>
+  </section>
+  <details class="archive-details" id="original-candidates">
+    <summary>기존에 비교하던 신사이바시 후보 5곳 (참고)</summary>
+    <p class="fresh-desc">이전에 검토한 후보와 위치·치안 정보를 보존했습니다. 아래 정보는 이전 조사이며 1월 13~15일 실시간 객실 요금과 심야 체크인은 별도 확인이 필요합니다.</p>
 
   <section class="card">
     <div class="section-title">
@@ -293,6 +388,7 @@
       <p><strong>체크 팁:</strong> 캐리어는 바로 침대 옆에 두지 말고 욕실·현관 쪽에 둔 뒤, 침대 헤드보드 틈과 매트리스 시트 모서리에 검은 점(혈분)이나 벌레가 없는지 1분만 확인하세요.</p>
     </div>
   </section>
+  </details>
 </div>
 
 <script>
@@ -538,5 +634,48 @@ renderChips();
 renderList();
 renderDetail(true);
 </script>
+
+<script>
+(() => {
+ const data=[{"id": "apa", "num": 1, "name": "APA 호텔 난바역 히가시", "short": "APA", "area": "난바", "lat": 34.66462819, "lng": 135.50452007, "dist": "난카이 난바역 도보 4~5분", "room": "금연 트윈 15㎡ × 2실 (침대 4개)", "base": 59760, "discount": 41832, "check": "새벽 5시까지 / 퇴실 10시", "tag": "역 접근성", "safety": "난바 상업지구. 역에서 가까우나 심야에는 큰길을 이용하세요.", "bugs": "해당 지점 공개 빈대 목록은 찾지 못했으나 2025년 객실 작은 벌레·나방 후기가 있어 신중히 고려.", "detail": "역에서 가까운 대신 방과 욕실이 작아요.", "map": "https://www.google.com/maps/search/?api=1&query=34.66462819%2C135.50452007", "book": "https://www.ikyu.com/00081280/?cid=20270113&cod=20270115&lc=2&ppc=2&rc=2"}, {"id": "fareast", "num": 2, "name": "파 이스트 빌리지 호텔 난바 사우스", "short": "파 이스트", "area": "난바", "lat": 34.65876839, "lng": 135.49964855, "dist": "난카이 난바역 도보 약 11분", "room": "금연 슈페리어 트윈 17㎡ × 2실 (침대 4개)", "base": 35640, "discount": 33502, "check": "새벽 5시까지 / 퇴실 11시", "tag": "가성비 추천", "safety": "번화가 남쪽의 비교적 조용한 골목. 주변이 다소 허름하다는 후기도 있어요.", "bugs": "청결·가성비 후기가 대체로 좋으며 해당 지점 공개 빈대 신고를 찾지 못했어요.", "detail": "가격과 침대 4개가 장점. 더블 2실은 기본 ¥29,160 / 할인 ¥27,411.", "map": "https://www.google.com/maps/search/?api=1&query=34.65876839%2C135.49964855", "book": "https://www.ikyu.com/00082700/?cid=20270113&cod=20270115&lc=2&ppc=2&rc=2"}, {"id": "richmond", "num": 3, "name": "리치몬드 호텔 난바 다이코쿠초", "short": "리치몬드", "area": "난바", "lat": 34.6582917, "lng": 135.4987111, "dist": "난카이 난바역 도보 약 13분", "room": "금연 트윈 24㎡ × 2실 (침대 4개)", "base": 44200, "discount": 41990, "check": "새벽 5시까지 / 퇴실 11시", "tag": "가족 추천", "safety": "다이코쿠초 쪽 비교적 조용한 지역으로 투숙객의 주변 환경 평가가 좋았어요.", "bugs": "청결 후기가 좋고 해당 지점 공개 빈대 신고를 찾지 못했어요.", "detail": "방마다 24㎡로 캐리어를 펼치기 가장 여유로운 트윈 후보.", "map": "https://www.google.com/maps/search/?api=1&query=34.6582917%2C135.4987111", "book": "https://www.ikyu.com/00080928/?cid=20270113&cod=20270115&lc=2&ppc=2&rc=2"}, {"id": "hearton", "num": 4, "name": "하튼 호텔 신사이바시", "short": "하튼", "area": "신사이바시", "lat": 34.6725333, "lng": 135.4996056, "dist": "신사이바시역 8번 출구 도보 2분", "room": "금연 더블 14㎡ × 2실 (침대 2개)", "base": 37200, "discount": 33156, "check": "새벽 5시까지 / 퇴실 12시", "tag": "역세권·저렴", "safety": "아메리카무라 입구 쪽. 쇼핑 동선은 편리하지만 밤에는 소음·취객에 유의.", "bugs": "해당 지점 공개 빈대 신고는 찾지 못했어요. 일부 청소·방음 불만은 참고.", "detail": "더블 침대 1개씩 공유. 저렴한 세미더블 12㎡ × 2실은 기본 ¥33,200 / 할인 ¥29,596.", "map": "https://www.google.com/maps/search/?api=1&query=34.6725333%2C135.4996056", "book": "https://www.ikyu.com/00080560/?cid=20270113&cod=20270115&lc=2&ppc=2&rc=2"}, {"id": "henn", "num": 5, "name": "헨나 호텔 오사카 신사이바시", "short": "헨나", "area": "신사이바시", "lat": 34.67571683, "lng": 135.50229912, "dist": "크리스타 나가호리 지하상가 북7번 출구 도보 1분", "room": "금연 트윈 약 16㎡ × 2실 (침대 4개), 조식 포함", "base": 39784, "discount": 35807, "check": "기본 자정 마감 / 퇴실 11시", "tag": "조식 포함", "safety": "신사이바시역 북쪽 미나미센바. 도톤보리 유흥가 중심에서 벗어난 편.", "bugs": "해당 지점 공개 빈대 신고를 찾지 못했어요.", "detail": "조식이 4인 2박에 포함. 공식 FAQ상 자정 이후 도착은 호텔에 연락 필요. 반드시 사전 확인 후 예약.", "map": "https://www.google.com/maps/search/?api=1&query=34.67571683%2C135.50229912", "book": "https://www.ikyu.com/00082249/?cid=20270113&cod=20270115&lc=2&ppc=2&rc=2"}, {"id": "monday", "num": 6, "name": "프리미엄 MONday 오사카 신사이바시", "short": "MONday", "area": "신사이바시", "lat": 34.6733806, "lng": 135.5031306, "dist": "신사이바시역 6번 출구 도보 3분", "room": "패밀리 33.55~34.98㎡ × 1실 (침대 2 + 소파베드 2)", "base": 60760, "discount": 42532, "check": "새벽 2시까지 / 퇴실 10시", "tag": "4인실·신축", "safety": "히가시신사이바시 번화가. 늦은 밤 유흥시설 주변 호객·소음 주의.", "bugs": "2026년 7월 신축, 청결·공간 후기가 좋으나 후기 수가 적고 공개 빈대 신고를 찾지 못했어요.", "detail": "세탁기·주방이 있는 가족형 객실. 항공편 지연 가능성 고려하여 자정 이후 도착을 미리 알리세요.", "map": "https://www.google.com/maps/search/?api=1&query=34.6733806%2C135.5031306", "book": "https://www.ikyu.com/00082830/?cid=20270113&cod=20270115&lc=2&ppc=4&rc=1"}];
+ const krw=n=> (n*8.17095/10000).toFixed(1)+'만 원';
+ const jpy=n=>'¥'+n.toLocaleString('ja-JP');
+ const namba='#147A4C', shin='#1D5BD6';
+ let id='fareast';
+ const map=document.getElementById('freshMap');
+ const proj=(lat,lng)=>[35+(lng-135.4955)/(135.507-135.4955)*290,25+(34.6775-lat)/(34.6775-34.657)*320];
+ function mapDraw(){
+   const river=proj(34.66894,135.50108)[1],road=proj(34.672,135.50037)[0];
+   let out='<rect width="360" height="370" fill="#FAF9F6"/>';
+   out+=`<rect x="8" y="8" width="344" height="${river-20}" rx="12" fill="#EAF1FD"/><rect x="8" y="${river+13}" width="344" height="${356-river}" rx="12" fill="#E7F6EE"/>`;
+   out+=`<path d="M ${road} 13 L ${road} 354" stroke="#C9CDD0" stroke-width="6"/><path d="M 8 ${river} L 352 ${river}" stroke="#AACFE9" stroke-width="13"/><text x="12" y="${river+4}" font-size="10.5" fill="#315D83" font-weight="700">도톤보리 강</text><text x="18" y="27" font-size="13" fill="#1D5BD6" font-weight="800">신사이바시</text><text x="18" y="${river+30}" font-size="13" fill="#147A4C" font-weight="800">난바</text><text x="331" y="23" font-size="11" fill="#63717C">북 ↑</text>`;
+   for(const lm of [{lat:34.67505166,lng:135.50037254,name:'신사이바시역',dx:-8,dy:5,a:'end'},{lat:34.66893882,lng:135.5010843,name:'글리코상',dx:9,dy:-12,a:'start'},{lat:34.6638639,lng:135.5008083,name:'난카이 난바역',dx:-9,dy:5,a:'end'}]){
+     const [x,y]=proj(lm.lat,lm.lng);out+=`<rect x="${x-5}" y="${y-5}" width="10" height="10" rx="2" fill="#243F52" stroke="white" stroke-width="1.5"/><text x="${x+lm.dx}" y="${y+lm.dy}" text-anchor="${lm.a}" font-size="10.5" font-weight="700" fill="#243F52">${lm.name}</text>`;
+   }
+   const offsets={apa:[0,-18,'middle'],fareast:[25,-8,'start'],richmond:[-17,18,'end'],hearton:[-17,13,'end'],henn:[18,4,'start'],monday:[18,4,'start']};
+   for(const h of data){
+    const [x,y]=proj(h.lat,h.lng), c=h.area==='난바'?namba:shin, sel=id===h.id,[dx,dy,a]=offsets[h.id];
+    out+=`<g class="fresh-map-pin" data-select="${h.id}" tabindex="0" role="button" aria-label="${h.name}" style="cursor:pointer">${sel?`<circle cx="${x}" cy="${y}" r="20" fill="${c}" opacity=".19"/>`:''}<circle cx="${x}" cy="${y}" r="12" fill="${c}" stroke="white" stroke-width="2"/><text x="${x}" y="${y+4}" fill="white" font-size="12" font-weight="800" text-anchor="middle">${h.num}</text><text x="${x+dx}" y="${y+dy}" font-size="10.5" fill="#15171A" font-weight="700" text-anchor="${a}">${h.short}</text></g>`;
+   }
+   map.innerHTML=out;
+   map.querySelectorAll('.fresh-map-pin').forEach(el=>{el.addEventListener('click',()=>select(el.dataset.select,false));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(el.dataset.select,false)}})});
+ }
+ function listDraw(){
+   const list=document.getElementById('freshList');
+   list.innerHTML=data.map(h=>`<button type="button" class="fresh-hotel ${h.id===id?'active':''}" data-select="${h.id}" aria-pressed="${h.id===id}"><span class="pin-num" style="background:${h.area==='난바'?namba:shin}">${h.num}</span><span><span class="row-name">${h.name}</span><span class="row-sub">${h.dist}</span><span class="row-sub">${h.room}</span><span class="row-sub"><b>${h.tag}</b> · ${h.check}</span></span><span class="row-price"><small>기본 ${krw(h.base)}</small>${krw(h.discount)}<small>할인 시</small></span></button>`).join('');
+   list.querySelectorAll('button').forEach(el=>el.addEventListener('click',()=>select(el.dataset.select,true)));
+ }
+ function detailDraw(){
+   const h=data.find(x=>x.id===id);
+   document.getElementById('freshInfo').innerHTML=`<h3>${h.num}. ${h.name}</h3><p class="fresh-desc">${h.dist}</p><div class="fresh-price"><strong>${krw(h.discount)}</strong><span>포인트 할인 시 ${jpy(h.discount)}<br>기본 ${jpy(h.base)} (${krw(h.base)})</span></div><div class="fresh-detail-copy"><p><b>객실:</b> ${h.room}</p><p><b>체크인:</b> ${h.check}</p><p><b>장단점:</b> ${h.detail}</p><p><b>주변 환경:</b> ${h.safety}</p><p><b>빈대·청결:</b> ${h.bugs}</p></div>`;
+   document.getElementById('freshFrame').src=`https://maps.google.com/maps?q=${h.lat.toFixed(6)},${h.lng.toFixed(6)}&z=16&output=embed`;
+   document.getElementById('freshGoogle').href=h.map;
+   document.getElementById('freshBooking').href=h.book;
+ }
+ function select(next,scroll){id=next;mapDraw();listDraw();detailDraw();if(scroll)document.getElementById('freshSelected').scrollIntoView({behavior:'smooth',block:'start'})}
+ select(id,false);
+})();
+</script>
+
 </body>
 </html>
